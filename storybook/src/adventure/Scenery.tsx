@@ -10,6 +10,7 @@ import { CANOPY, blobGeometry, buildForest, flowerGeometry, rockGeometry, tuftGe
 import { barkTexture, brushTexture, cloudTexture, leafTexture, stoneTexture } from '@/ark/paint';
 import { motion, player, weather } from '@/ark/shared';
 import { fbm, noise, rng, type P2, type Terrain } from './terrain';
+import { SHADOW_STRENGTH, pastel } from '@/three/grade';
 
 export type SceneQuality = { grass: number; segments: number; shadows: boolean; shadowMap: number };
 export { CANOPY };
@@ -183,6 +184,7 @@ export function Lighting({ q, look }: { q: SceneQuality; look: Look }) {
         shadow-camera-far={160}
         shadow-bias={-0.0004}
         shadow-normalBias={0.04}
+        shadow-intensity={SHADOW_STRENGTH}
       />
     </>
   );
@@ -205,7 +207,7 @@ export function GroundMesh({ t, q, onTap }: { t: Terrain; q: SceneQuality; onTap
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i);
       const z = p.getZ(i);
-      t.color(x, z, p.getY(i), 1 - n.getY(i), c);
+      pastel(t.color(x, z, p.getY(i), 1 - n.getY(i), c));
       let ao = 1;
       for (const s of t.shade) {
         const d = Math.hypot(x - s.x, z - s.z);
@@ -252,6 +254,7 @@ export function FarLand({ t, tint = '#6f9248' }: { t: Terrain; tint?: string }) 
       const y = r < r0 + 4 ? t.y(x, z) - 0.3 : edge * (1 - Math.min(1, (r - r0) / 300)) + Math.min(1, (r - r0) / 120) * (8 + fbm(x / 60, z / 60) * 26);
       p.setY(i, y);
       c.set(tint).lerp(new THREE.Color('#8a9a7a'), Math.min(1, r / 700)).offsetHSL(0, 0, (noise(x / 40, z / 40) - 0.5) * 0.08);
+      pastel(c);
       col.set([c.r, c.g, c.b], i * 3);
     }
     g.setAttribute('color', new THREE.BufferAttribute(col, 3));
@@ -409,9 +412,11 @@ export function GrassField({ t, veg, q }: { t: Terrain; veg: Veg; q: SceneQualit
       t.color(x, z, y, 0, c);
       c.offsetHSL(0.01 + (r() - 0.5) * 0.03, 0.06, 0.04 + (tall > 1 ? 0.06 : 0));
       if (tall > 1 || veg.dryGrass) c.lerp(new THREE.Color('#c9c060'), veg.dryGrass ? 0.5 : 0.35);
-      cols.push(c.clone());
+      cols.push(pastel(c.clone()));
     }
-    const mat = windy(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), 0.9, true);
+    // noFlip: blades seen from behind used to be lit as if facing the ground,
+    // which scattered near-black specks through every meadow.
+    const mat = windy(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), 0.9, true, true);
     return { geo: tuftGeometry(), mat, mats, cols };
   }, [t, veg, q.grass]);
   useLayoutEffect(() => {

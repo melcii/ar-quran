@@ -29,6 +29,7 @@ const bodies = [];
 kid.on('request', (r) => /api\/report-problem/.test(r.url()) && bodies.push(r.postData()));
 await kid.goto(`${APP}/adventure/19?q=low`);
 await until(kid, () => globalThis.__adv?.def, 120000);
+await kid.getByTestId('menu-more').last().click(); // the report button now sits in the More menu
 await kid.getByTestId('report-open').last().click();
 const choices = await kid.evaluate(() => document.querySelectorAll('[data-testid="report-sheet"] [data-testid^="report-"]:not([data-testid="report-close"])').length);
 const inputs = await kid.evaluate(() => document.querySelectorAll('[data-testid="report-sheet"] input, [data-testid="report-sheet"] textarea').length);
@@ -45,6 +46,7 @@ for (let i = 0; i < 4; i++)
   await fetch(`${STUDIO}/api/report-problem`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_surah: 19, p_category: 'stuck', p_screen: '390x844' }) });
 await kid.goto(`${APP}/ark?q=low`);
 await until(kid, () => globalThis.__arkGame, 120000);
+await kid.getByTestId('menu-more').last().click(); // the report button now sits in the More menu
 await kid.getByTestId('report-open').last().click();
 await kid.getByTestId('report-sound').last().click();
 await kid.getByText('Thank you!').last().waitFor({ timeout: 10000 });
@@ -153,6 +155,7 @@ const ptBodies = [];
 pt.on('request', (r) => /rpc\/report_problem/.test(r.url()) && ptBodies.push(r.url()));
 await pt.goto(`${APP}/adventure/19?studio=draft&q=low`);
 await until(pt, () => globalThis.__adv?.def, 120000);
+await pt.getByTestId('menu-more').last().click(); // the report button now sits in the More menu
 await pt.getByTestId('report-open').last().click();
 await pt.getByTestId('report-looks_wrong').last().click();
 await pt.getByText('Thank you!').last().waitFor({ timeout: 10000 });
