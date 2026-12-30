@@ -1,0 +1,187 @@
+{
+ "surah": 106,
+ "name": {
+  "transliterated": "Quraish",
+  "meaning": "Quraysh"
+ },
+ "ayah_count": 4,
+ "content_type": {
+  "primary": "moral-and-spiritual",
+  "secondary": []
+ },
+ "themes": [
+  "Gratitude for safety and food",
+  "Worship"
+ ],
+ "narrative_passages": [],
+ "summary_for_children": "Quraysh reminds the people of Quraysh of their safe caravan journeys in winter and summer, and calls them to worship the Lord of the House who fed them and kept them safe.",
+ "world_title": "Caravans of Winter and Summer",
+ "environment_concept": "A desert road with two resting caravans of camels and loads, one with winter wraps and one with summer shades (106:2). A well and baskets of food stand by the road (106:4). The House of 106:3 is seen far off in a valley, simply, without detail. No people are shown.",
+ "architecture_and_scenery": "Two caravan camps, a well with baskets, a far valley with a simple cube house.",
+ "palette": {
+  "colors": [
+   "#d9b46a",
+   "#8a9aaa",
+   "#6f8f4a"
+  ],
+  "lighting": "Winter grey, summer gold",
+  "atmosphere": "Seasonal"
+ },
+ "areas": [
+  {
+   "name": "Winter Caravan",
+   "reference": "106:2",
+   "anchor_phrase": "winter",
+   "description": "A resting caravan with heavy wraps on its loads."
+  },
+  {
+   "name": "Summer Caravan",
+   "reference": "106:2",
+   "anchor_phrase": "summer",
+   "description": "A resting caravan with light shades on its loads."
+  },
+  {
+   "name": "Lord of this House",
+   "reference": "106:3",
+   "anchor_phrase": "House",
+   "description": "A view to a far valley where the House stands, shown simply and from far away."
+  },
+  {
+   "name": "Fed and Safe",
+   "reference": "106:4",
+   "anchor_phrase": "hunger",
+   "description": "A well and baskets of food by the road."
+  }
+ ],
+ "activities": [
+  {
+   "name": "Read the four",
+   "reference": "106:1-4",
+   "kind": "order",
+   "description": "Put the four ayahs of Quraysh in order.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "Match each place to its ayah",
+   "reference": "106:1-4",
+   "kind": "match",
+   "description": "Match the caravans, the view and the well to the ayah each comes from.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "Gratitude",
+   "reference": "106:4",
+   "kind": "card",
+   "description": "Talk about the food and safety you have and who to thank for them.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  }
+ ],
+ "narration_plan": "Narration calm.",
+ "learning_objectives": [
+  "Explain 106:3-4"
+ ],
+ "ayah_environment_connections": [
+  {
+   "reference": "106:2",
+   "anchor_phrase": "winter",
+   "element": "Winter Caravan"
+  },
+  {
+   "reference": "106:2",
+   "anchor_phrase": "summer",
+   "element": "Summer Caravan"
+  },
+  {
+   "reference": "106:3",
+   "anchor_phrase": "House",
+   "element": "Lord of this House"
+  },
+  {
+   "reference": "106:4",
+   "anchor_phrase": "hunger",
+   "element": "Fed and Safe"
+  }
+ ],
+ "required_assets": [
+  "Dune terrain (shared)",
+  "Camels and loads",
+  "Well and baskets",
+  "Distant house"
+ ],
+ "status": {
+  "quran_text": "verified (KFGQPC Hafs, checksummed)",
+  "translation": "Saheeh International, attributed",
+  "educational_content": "draft, unreviewed",
+  "world_design": "designed, unreviewed",
+  "playable_environment": "first version built: its own scene (winter and summer caravans, a well and a far view of the House) and two playable games",
+  "testing": "checked in headless Chromium with software WebGL at 1280x800; not tested on phones or real GPUs",
+  "built_in": "src/world/scenes/Quraysh.tsx, src/world/ActivityGame.tsx",
+  "tested_by": "automated screenshots of the scene and the games"
+ },
+ "quran_references": [
+  "106:1-4",
+  "106:2",
+  "106:3",
+  "106:4"
+ ],
+ "scholarly_review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "notes": []
+ },
+ "depiction_rules": "No prophet, person or representation of Allah is shown. Unseen realities are never pictured. Interactive activities are labelled as adaptations.",
+ "unique_world": {
+  "tier": "playable",
+  "visual_theme": "A caravan camp in rocky desert hills at dusk with tents, a map table and four fire rings",
+  "quran_references": [
+   "106:1-4"
+  ],
+  "primary_mechanic": {
+   "kind": "two-caravans",
+   "engine": "campfire",
+   "text": "At the map table choose the road for the winter caravan (south, where it is warm) and the summer caravan (north, where it is cooler); the wrong road is refused with the season's weather. Then keep four fires burning through a 40-second night: each burns down in 14 seconds, adding wood to a fire still burning well is refused, and while any fire is out the night does not pass (106:4, safe from fear)."
+  },
+  "secondary_activities": [
+   "winter and summer (106:1-2, read)",
+   "against hunger, from fear (106:4, read)"
+  ],
+  "narrative_structure": "A reading on the caravan road, the map and the night watch, then a reading above the camp",
+  "world_assets": [
+   "tents",
+   "map table",
+   "four fire rings with flames and light"
+  ],
+  "environment_behaviour": [
+   "the sky turns to night during the watch; each flame shrinks as its fuel burns down"
+  ],
+  "learning_objective": "Thank and worship the Lord who feeds us against hunger and makes us safe from fear (106:3-4)",
+  "interaction_tests": {
+   "activate": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "responds": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "feedback": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "goal": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "completion": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "saved": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "devices": "desktop only (2026-11-11, headless Chromium 1000x650 with mouse, software WebGL); no phone or real GPU run for this world"
+  },
+  "scholarly_review": "unreviewed",
+  "built_in": "src/adventure/worlds/w106.ts",
+  "tested_hash": "7b703a33b5f2"
+ },
+ "story_library": {
+  "source": "Owner's 'Quran Adventure — Children's Story Library' (2026-11-04), first-draft narration for ages about 7-12",
+  "title": "The Journeys of Safety",
+  "quran_references": [
+   "106:1–4"
+  ],
+  "children_narration": "The people of Quraysh traveled on trading journeys in winter and summer. Surah Quraysh reminds them of the safety and provision they enjoyed and calls them to worship the Lord of the Sacred House.",
+  "story_chapters": null,
+  "world_idea": {
+   "title": "The Two Caravan Routes",
+   "description": "Explore two distinctly different travel environments representing winter and summer journeys. Children organize fictional caravan supplies and learn about gratitude and safe travel."
+  },
+  "checks": "Every reference exists in the verified text (checked 2026-11-04). Narration is draft, written by the owner, not reviewed by a scholar.",
+  "rule_conflicts_resolved": null,
+  "status": "draft, unreviewed"
+ }
+}

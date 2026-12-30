@@ -1,0 +1,177 @@
+{
+ "surah": 100,
+ "name": {
+  "transliterated": "Al-‘Ādiyāt",
+  "meaning": "The Courser"
+ },
+ "ayah_count": 11,
+ "content_type": {
+  "primary": "nature-and-creation",
+  "secondary": []
+ },
+ "themes": [
+  "Gratitude",
+  "Love of wealth"
+ ],
+ "narrative_passages": [],
+ "summary_for_children": "Al-'Adiyat means The Racers. It swears by racing horses and says people are often ungrateful.",
+ "world_title": "Racers at Dawn",
+ "environment_concept": "At dawn, a line of horses gallops across the dunes, panting (100:1, 100:3); sparks fly where their hooves strike the stones (100:2) and clouds of dust rise behind them (100:4). The horses carry no riders; no person is shown.",
+ "architecture_and_scenery": "Open dunes with a rocky stretch, galloping horses on a loop, spark and dust particles.",
+ "palette": {
+  "colors": [
+   "#f0c080",
+   "#8c6b4a"
+  ],
+  "lighting": "Dawn",
+  "atmosphere": "Dust"
+ },
+ "areas": [
+  {
+   "name": "The Racers",
+   "reference": "100:1",
+   "anchor_phrase": "racers",
+   "description": "Horses galloping over the dunes at dawn, panting."
+  },
+  {
+   "name": "Sparks on Stone",
+   "reference": "100:2",
+   "anchor_phrase": "sparks",
+   "description": "A rocky stretch where sparks fly from striking hooves."
+  },
+  {
+   "name": "Clouds of Dust",
+   "reference": "100:4",
+   "anchor_phrase": "dust",
+   "description": "Dust rising in clouds behind the horses."
+  }
+ ],
+ "activities": [
+  {
+   "name": "Read the first five",
+   "reference": "100:1-5",
+   "kind": "order",
+   "description": "Put the first five ayahs of Al-'Adiyat in order.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "Match each place to its ayah",
+   "reference": "100:1-4",
+   "kind": "match",
+   "description": "Match the racers, the sparks and the dust to the ayah each comes from.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "A thankful heart",
+   "reference": "100:6",
+   "kind": "card",
+   "description": "Talk about noticing what you have been given and saying thank you.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  }
+ ],
+ "narration_plan": "Narration calm.",
+ "learning_objectives": [
+  "Explain 100:6"
+ ],
+ "ayah_environment_connections": [
+  {
+   "reference": "100:1",
+   "anchor_phrase": "racers",
+   "element": "The Racers"
+  },
+  {
+   "reference": "100:2",
+   "anchor_phrase": "sparks",
+   "element": "Sparks on Stone"
+  },
+  {
+   "reference": "100:4",
+   "anchor_phrase": "dust",
+   "element": "Clouds of Dust"
+  }
+ ],
+ "required_assets": [
+  "Dune terrain (shared)",
+  "Horses (primitive)",
+  "Spark and dust particles",
+  "Rocky ground"
+ ],
+ "status": {
+  "quran_text": "verified (KFGQPC Hafs, checksummed)",
+  "translation": "Saheeh International, attributed",
+  "educational_content": "draft, unreviewed",
+  "world_design": "designed, unreviewed",
+  "playable_environment": "first version built: its own scene (riderless horses racing at dawn, sparks on stone and dust clouds) and two playable games",
+  "testing": "checked in headless Chromium with software WebGL at 1280x800; not tested on phones or real GPUs",
+  "built_in": "src/world/scenes/Adiyat.tsx, src/world/ActivityGame.tsx",
+  "tested_by": "automated screenshots of the scene and the games"
+ },
+ "quran_references": [
+  "100:1",
+  "100:1-4",
+  "100:1-5",
+  "100:2",
+  "100:4",
+  "100:6"
+ ],
+ "scholarly_review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "notes": []
+ },
+ "depiction_rules": "No prophet, person or representation of Allah is shown. Unseen realities are never pictured. Interactive activities are labelled as adaptations.",
+ "unique_world": {
+  "tier": "playable",
+  "visual_theme": "A horse farm on the open steppe at first light with a training ring, a stable and stony ground",
+  "quran_references": [
+   "100:1-11"
+  ],
+  "primary_mechanic": {
+   "kind": "galloping-plains",
+   "engine": "gaits",
+   "text": "Watch a horse worked round the ring and name each of four paces from an animated footfall diagram: walk (four even beats, one hoof at a time), trot (two beats, diagonal pairs), canter (three beats and a lift), gallop (four quick beats and a moment with all hooves off the ground); a wrong name is refused with a beat count. Then care for the horse: walking it cool must come before water and rubbing down (100:6, gratitude)."
+  },
+  "secondary_activities": [
+   "by the chargers (100:1-5, read)",
+   "what is in the hearts (100:9-11, read)"
+  ],
+  "narrative_structure": "A reading on the farm track, the four paces and the care, then a reading by the stable",
+  "world_assets": [
+   "training ring and rail",
+   "running horse with moving legs",
+   "stable"
+  ],
+  "environment_behaviour": [
+   "the horse circles the ring at the pace being shown, slowing after the run"
+  ],
+  "learning_objective": "Know that man is ungrateful to his Lord, and be grateful (100:6)",
+  "interaction_tests": {
+   "activate": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "responds": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "feedback": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "goal": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "completion": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "saved": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "devices": "desktop only (2026-11-11, headless Chromium 1000x650 with mouse, software WebGL); no phone or real GPU run for this world"
+  },
+  "scholarly_review": "unreviewed",
+  "built_in": "src/adventure/worlds/w100.ts",
+  "tested_hash": "353bca0b7008"
+ },
+ "story_library": {
+  "source": "Owner's 'Quran Adventure — Children's Story Library' (2026-11-04), first-draft narration for ages about 7-12",
+  "title": "The Charging Horses",
+  "quran_references": [
+   "100:1–11"
+  ],
+  "children_narration": "Surah Al-Adiyat begins with a powerful image of horses running at great speed. It then reminds us that human beings can become ungrateful and too attached to possessions. We should remember the blessings we have received.",
+  "story_chapters": null,
+  "world_idea": {
+   "title": "The Galloping Plains",
+   "description": "Observe beautifully animated horses in a windswept landscape, learn about their movement, and discover a reflective lesson about gratitude. ## Part 6 — Surahs 101–114"
+  },
+  "checks": "Every reference exists in the verified text (checked 2026-11-04). Narration is draft, written by the owner, not reviewed by a scholar.",
+  "rule_conflicts_resolved": "The Quran says \"the racers\"; horses is the common tafsir reading. It is labelled as such.",
+  "status": "draft, unreviewed"
+ }
+}

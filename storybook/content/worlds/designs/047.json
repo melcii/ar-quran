@@ -1,0 +1,157 @@
+{
+ "surah": 47,
+ "name": {
+  "transliterated": "Muḥammad",
+  "meaning": "Muhammad"
+ },
+ "ayah_count": 38,
+ "content_type": {
+  "primary": "hereafter (symbolic only)",
+  "secondary": []
+ },
+ "themes": [
+  "Faith and action",
+  "Sincerity",
+  "The reward described in the Quran"
+ ],
+ "narrative_passages": [],
+ "summary_for_children": "Surah Muhammad speaks of believers and the Prophet Muhammad (peace be upon him), and describes rivers promised to the righteous. We only learn about them from the Quran.",
+ "world_title": "Four Rivers Described",
+ "environment_concept": "A reading stand with the ayah that describes rivers (47:15; the rivers themselves are not pictured), a quiet garden and stepping stones for steady feet (47:7).",
+ "architecture_and_scenery": "Abstract channels of light labelled by the ayah: water unaltered, milk, honey; a calm garden edge.",
+ "palette": {
+  "colors": [
+   "#e6f0f8",
+   "#f7f3e8",
+   "#d9a640",
+   "#8fbf7a"
+  ],
+  "lighting": "Soft diffused light",
+  "atmosphere": "Calm"
+ },
+ "areas": [
+  {
+   "name": "Rivers Described",
+   "reference": "47:15",
+   "anchor_phrase": "rivers of water unaltered",
+   "description": "Four abstract streams of light, each labelled with the ayah; symbolic only."
+  }
+ ],
+ "activities": [
+  {
+   "name": "Read the description",
+   "reference": "47:15",
+   "description": "Read 47:15 and match each stream label; no picture of Paradise is claimed.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "Good deeds",
+   "reference": "47:7",
+   "description": "Lay five numbered stones in order: feet planted firmly.",
+   "label": "artistic educational adaptation, not an event in the Quran",
+   "kind": "find"
+  }
+ ],
+ "narration_plan": "Narration explicitly says the unseen is known only through the Quran.",
+ "learning_objectives": [
+  "Explain that Paradise is unseen",
+  "Read 47:15",
+  "Explain helping Allah's cause by good deeds"
+ ],
+ "ayah_environment_connections": [
+  {
+   "reference": "47:15",
+   "anchor_phrase": "rivers of water unaltered",
+   "element": "Rivers Described"
+  }
+ ],
+ "required_assets": [
+  "Light streams",
+  "Garden edge"
+ ],
+ "status": {
+  "quran_text": "verified (KFGQPC Hafs, checksummed)",
+  "translation": "Saheeh International, attributed",
+  "educational_content": "draft, unreviewed",
+  "world_design": "designed, unreviewed",
+  "playable_environment": "first version built: a composed world (lectern, orchard, spring) with 1 hands-on activity in the scene",
+  "testing": "not tested yet: written and type-checked, not yet checked on screen",
+  "built_in": "content/worlds/compose.json, src/world/scenes/compose/, src/world/scenes/drag.tsx",
+  "tested_by": "nobody yet"
+ },
+ "quran_references": [
+  "47:7",
+  "47:15"
+ ],
+ "scholarly_review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "notes": []
+ },
+ "depiction_rules": "No prophet, person or representation of Allah is shown. Unseen realities are never pictured. Interactive activities are labelled as adaptations.",
+ "unique_world": {
+  "tier": "playable",
+  "visual_theme": "A walled garden of this world on a slope, with a spring at the top and four stone channels to four pools",
+  "quran_references": [
+   "47:7",
+   "47:15",
+   "47:24",
+   "47:38"
+  ],
+  "primary_mechanic": {
+   "kind": "reflection-garden-rivers",
+   "engine": "channels",
+   "text": "Take the right tool from the rack (rake for leaves, lever bar for stones, scoop for mud) and clear each of four channels from the spring down; the water runs on as far as the next block, and a pool turns clear when its channel runs all the way. The Garden of 47:15 is read only, never pictured."
+  },
+  "secondary_activities": [
+   "do they not reflect (47:24, read)",
+   "firm feet (47:7, read)",
+   "whoever holds back (47:38, read)"
+  ],
+  "narrative_structure": "A reading at the gate, four channels to clear, then two readings in the garden",
+  "world_assets": [
+   "spring pool",
+   "four stone channels",
+   "tool rack with rake, lever bar and scoop",
+   "leaves, stones and mud blocking the channels",
+   "four pools"
+  ],
+  "environment_behaviour": [
+   "water runs down a channel as far as the first block",
+   "a pool turns from murky to clear when its channel runs",
+   "the chosen tool is carried in hand"
+  ],
+  "learning_objective": "Reflect on the Quran (47:24) and on fresh, running water as a sign",
+  "interaction_tests": {
+   "activate": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "responds": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "feedback": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "goal": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "completion": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "saved": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "devices": "desktop only (2026-11-11, headless Chromium 1000x650 with mouse, software WebGL); no phone or real GPU run for this world"
+  },
+  "scholarly_review": "unreviewed",
+  "built_in": "src/adventure/worlds/w047.ts",
+  "tested_hash": "a604ee142fc3"
+ },
+ "story_library": {
+  "source": "Owner's 'Quran Adventure — Children's Story Library' (2026-11-04), first-draft narration for ages about 7-12",
+  "title": "The Path of Responsibility",
+  "quran_references": [
+   "47:4",
+   "47:12",
+   "47:24",
+   "47:36–38"
+  ],
+  "children_narration": "This surah addresses serious matters of conflict, faith, responsibility, and generosity. It also encourages people to think deeply about the Quran rather than ignoring its message. It reminds believers that worldly life is not the only thing that matters.",
+  "story_chapters": null,
+  "world_idea": {
+   "title": "The Garden of Reflection",
+   "description": "An age-appropriate learning environment centered on reflection, generosity, and responsible conduct. Historical conflict is explained through narration and contextual learning, not combat minigames."
+  },
+  "checks": "Every reference exists in the verified text (checked 2026-11-04). Narration is draft, written by the owner, not reviewed by a scholar.",
+  "rule_conflicts_resolved": "Fighting passages are given only as context for older readers; there is no combat.",
+  "status": "draft, unreviewed"
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "surah": 103,
+ "name": {
+  "transliterated": "Al-‘Aṣr",
+  "meaning": "The Declining Day"
+ },
+ "ayah_count": 3,
+ "content_type": {
+  "primary": "moral-and-spiritual",
+  "secondary": []
+ },
+ "themes": [
+  "Value of time",
+  "Faith",
+  "Good deeds",
+  "Truth and patience"
+ ],
+ "narrative_passages": [],
+ "summary_for_children": "Al-'Asr means Time. It says all people are in loss except those who believe, do good, and remind each other of truth and patience.",
+ "world_title": "The Hourglass of Time",
+ "environment_concept": "A world built inside the flow of time: sand pouring from a vast hourglass across a dune landscape, and four keys that save from loss: faith, good deeds, advising truth and advising patience.",
+ "architecture_and_scenery": "A huge hourglass on a dune plain, a sundial, four gates.",
+ "palette": {
+  "colors": [
+   "#d9b46a",
+   "#8c6b4a",
+   "#3f6d8f",
+   "#efe6d2"
+  ],
+  "lighting": "Late afternoon sun ('Asr)",
+  "atmosphere": "Sand falling"
+ },
+ "areas": [
+  {
+   "name": "Hourglass Plain",
+   "reference": "103:1",
+   "anchor_phrase": "time",
+   "description": "Sand flowing from a great hourglass."
+  },
+  {
+   "name": "Plain of Loss",
+   "reference": "103:2",
+   "anchor_phrase": "loss",
+   "description": "Footprints fading in the sand."
+  },
+  {
+   "name": "Four Gates",
+   "reference": "103:3",
+   "anchor_phrase": "patience",
+   "description": "Gates of faith, deeds, truth and patience."
+  }
+ ],
+ "activities": [
+  {
+   "name": "Before the sand runs out",
+   "reference": "103:1-3",
+   "kind": "order",
+   "description": "While the great hourglass pours, put the surah's three ayahs in order.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "Match each place to its ayah",
+   "reference": "103:1-3",
+   "kind": "match",
+   "description": "Match the hourglass, the plain of loss and the four gates to the ayah each comes from.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "Advise a friend",
+   "reference": "103:3",
+   "kind": "card",
+   "description": "Help a friend with truth and patience, then talk about how it felt.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  }
+ ],
+ "narration_plan": "Narration explains each key.",
+ "learning_objectives": [
+  "Explain the four qualities",
+  "Explain why time matters"
+ ],
+ "ayah_environment_connections": [
+  {
+   "reference": "103:1",
+   "anchor_phrase": "time",
+   "element": "Hourglass Plain"
+  },
+  {
+   "reference": "103:2",
+   "anchor_phrase": "loss",
+   "element": "Plain of Loss"
+  },
+  {
+   "reference": "103:3",
+   "anchor_phrase": "patience",
+   "element": "Four Gates"
+  }
+ ],
+ "required_assets": [
+  "Dunes terrain (shared)",
+  "Animated hourglass",
+  "Fading footprints",
+  "Four stone gates with lamps"
+ ],
+ "status": {
+  "quran_text": "verified (KFGQPC Hafs, checksummed)",
+  "translation": "Saheeh International, attributed",
+  "educational_content": "draft, unreviewed",
+  "world_design": "designed, unreviewed",
+  "playable_environment": "first version built: its own scene (a pouring hourglass, fading footprints, four gates) and two playable games",
+  "testing": "checked in headless Chromium with software WebGL at 1280x800; not tested on phones or real GPUs",
+  "built_in": "src/world/scenes/Asr.tsx, src/world/ActivityGame.tsx",
+  "tested_by": "automated screenshots of the scene and both games"
+ },
+ "quran_references": [
+  "103:1",
+  "103:1-3",
+  "103:2",
+  "103:3"
+ ],
+ "scholarly_review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "notes": []
+ },
+ "depiction_rules": "No prophet, person or representation of Allah is shown. Unseen realities are never pictured. Interactive activities are labelled as adaptations.",
+ "unique_world": {
+  "tier": "playable",
+  "visual_theme": "A small hill town in the late afternoon with a mosque, a grocer, a well and a green, the sun already low",
+  "quran_references": [
+   "103:1-3"
+  ],
+  "primary_mechanic": {
+   "kind": "day-clock",
+   "engine": "hourglass",
+   "text": "Before a 120-second sunset, do the four things 103:3 names at four places: pray the afternoon prayer (believe), carry water for an old neighbour (do good), tell the grocer his scale reads short (urge the truth), sit with a friend whose kite broke (urge patience). A juggler, a gossip bench and marbles each spend 50 seconds; if the sun sets first, the afternoon is lost and the four start over. The sky reddens as time runs out."
+  },
+  "secondary_activities": [
+   "by time (103:1-2, read)",
+   "the whole surah (103:1-3, read)"
+  ],
+  "narrative_structure": "A reading above the town, the afternoon, then a reading on the green",
+  "world_assets": [
+   "mosque",
+   "grocer stall",
+   "well",
+   "juggler’s balls, gossip bench, marbles"
+  ],
+  "environment_behaviour": [
+   "the light turns from golden to red as the afternoon runs out"
+  ],
+  "learning_objective": "Know the four things that save from loss: faith, good deeds, urging truth and urging patience (103:3)",
+  "interaction_tests": {
+   "activate": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "responds": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "feedback": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "goal": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "completion": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "saved": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "devices": "desktop only (2026-11-11, headless Chromium 1000x650 with mouse, software WebGL); no phone or real GPU run for this world"
+  },
+  "scholarly_review": "unreviewed",
+  "built_in": "src/adventure/worlds/w103.ts",
+  "tested_hash": "6f7a4416fdd8"
+ },
+ "story_library": {
+  "source": "Owner's 'Quran Adventure — Children's Story Library' (2026-11-04), first-draft narration for ages about 7-12",
+  "title": "The Treasure of Time",
+  "quran_references": [
+   "103:1–3"
+  ],
+  "children_narration": "Time passes whether we notice it or not. Surah Al-Asr reminds us that faith, good actions, truth, and patience are essential. Every day gives us opportunities to do something meaningful.",
+  "story_chapters": null,
+  "world_idea": {
+   "title": "The Clockwork World",
+   "description": "Explore giant moving clock mechanisms and arrange a fictional day's activities to learn about balancing responsibilities and helping others."
+  },
+  "checks": "Every reference exists in the verified text (checked 2026-11-04). Narration is draft, written by the owner, not reviewed by a scholar.",
+  "rule_conflicts_resolved": null,
+  "status": "draft, unreviewed"
+ }
+}

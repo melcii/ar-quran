@@ -1,0 +1,136 @@
+{
+ "surah": 65,
+ "name": {
+  "transliterated": "Aṭ-Ṭalāq",
+  "meaning": "The Divorce"
+ },
+ "ayah_count": 12,
+ "content_type": {
+  "primary": "moral-and-spiritual",
+  "secondary": []
+ },
+ "themes": [
+  "Fairness in family matters",
+  "Reliance on Allah"
+ ],
+ "narrative_passages": [],
+ "summary_for_children": "At-Talaq gives rules for fairness in families and promises that Allah provides from where one does not expect.",
+ "world_title": "Provision From Where You Do Not Expect",
+ "environment_concept": "A spring appearing in a dry place (65:3).",
+ "architecture_and_scenery": "Hidden springs, simple homes.",
+ "palette": {
+  "colors": [
+   "#3f6d8f",
+   "#c9a46a"
+  ],
+  "lighting": "Soft light",
+  "atmosphere": "Calm"
+ },
+ "areas": [
+  {
+   "name": "Unexpected Spring",
+   "reference": "65:3",
+   "anchor_phrase": "does not expect",
+   "description": "A spring appearing in a dry place."
+  }
+ ],
+ "activities": [
+  {
+   "name": "Find the spring",
+   "reference": "65:2-3",
+   "description": "Find three hidden springs of water in the dry land.",
+   "label": "artistic educational adaptation, not an event in the Quran",
+   "kind": "find"
+  }
+ ],
+ "narration_plan": "Family rules are not dramatised for children; narration focuses on 65:2-3.",
+ "learning_objectives": [
+  "Explain reliance on Allah"
+ ],
+ "ayah_environment_connections": [
+  {
+   "reference": "65:3",
+   "anchor_phrase": "does not expect",
+   "element": "Unexpected Spring"
+  }
+ ],
+ "required_assets": [
+  "Springs",
+  "Homes"
+ ],
+ "status": {
+  "quran_text": "verified (KFGQPC Hafs, checksummed)",
+  "translation": "Saheeh International, attributed",
+  "educational_content": "draft, unreviewed",
+  "world_design": "designed, unreviewed",
+  "playable_environment": "first version built: a composed world (dunes, palms, spring) with 1 hands-on activity in the scene",
+  "testing": "not tested yet: written and type-checked, not yet checked on screen",
+  "built_in": "content/worlds/compose.json, src/world/scenes/compose/, src/world/scenes/drag.tsx",
+  "tested_by": "nobody yet"
+ },
+ "quran_references": [
+  "65:2-3",
+  "65:3"
+ ],
+ "scholarly_review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "notes": []
+ },
+ "depiction_rules": "No prophet, person or representation of Allah is shown. Unseen realities are never pictured. Interactive activities are labelled as adaptations.",
+ "unique_world": {
+  "tier": "playable",
+  "visual_theme": "A farmyard full of a family’s belongings, four carriers of different strength, and a hill to cross to a new house",
+  "quran_references": [
+   "65:2-3",
+   "65:7"
+  ],
+  "primary_mechanic": {
+   "kind": "care-during-change",
+   "engine": "loads",
+   "text": "Assign nine parcels (weights 1-6) to four carriers with capacities 12, 7, 5 and 3 so that every parcel goes and none is overloaded (the only fit is exact; overloading is refused with the reason), then lead the loaded carriers, which follow you, over the hill to the new house (65:7, after hardship ease)."
+  },
+  "secondary_activities": [
+   "a way out (65:2-3, read; the rulings are not played)"
+  ],
+  "narrative_structure": "A reading by the yard, sharing the load, then the walk over the hill",
+  "world_assets": [
+   "big cart, small cart, donkey, handcart",
+   "parcels in the yard",
+   "hill and two houses"
+  ],
+  "environment_behaviour": [
+   "parcels stack on each carrier as assigned",
+   "the carriers follow the explorer over the hill"
+  ],
+  "learning_objective": "Know that Allah does not ask anyone for more than He gave them, and brings ease after hardship (65:7)",
+  "interaction_tests": {
+   "activate": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "responds": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "feedback": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "goal": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "completion": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "saved": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "devices": "desktop only (2026-11-11, headless Chromium 1000x650 with mouse, software WebGL); no phone or real GPU run for this world"
+  },
+  "scholarly_review": "unreviewed",
+  "built_in": "src/adventure/worlds/w065.ts",
+  "tested_hash": "c950ed7caa32"
+ },
+ "story_library": {
+  "source": "Owner's 'Quran Adventure — Children's Story Library' (2026-11-04), first-draft narration for ages about 7-12",
+  "title": "Caring Through Change",
+  "quran_references": [
+   "65:1–7"
+  ],
+  "children_narration": "Families sometimes experience difficult changes. Surah At-Talaq gives adults responsibilities to act fairly, provide appropriate care, and avoid causing harm. It reminds us that even during hardship, people should act with compassion and trust in Allah.",
+  "story_chapters": null,
+  "world_idea": {
+   "title": "The Neighborhood of Care",
+   "description": "A gentle community-care environment with activities about making people feel supported during changes. Family-law rulings are explained in an age-appropriate information area rather than turned into children's decisions."
+  },
+  "checks": "Every reference exists in the verified text (checked 2026-11-04). Narration is draft, written by the owner, not reviewed by a scholar.",
+  "rule_conflicts_resolved": null,
+  "status": "draft, unreviewed"
+ }
+}

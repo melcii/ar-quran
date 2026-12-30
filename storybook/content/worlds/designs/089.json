@@ -1,0 +1,191 @@
+{
+ "surah": 89,
+ "name": {
+  "transliterated": "Al-Fajr",
+  "meaning": "The Dawn"
+ },
+ "ayah_count": 30,
+ "content_type": {
+  "primary": "narrative",
+  "secondary": []
+ },
+ "themes": [
+  "Oaths",
+  "Lessons of past nations",
+  "Caring for orphans"
+ ],
+ "narrative_passages": [
+  {
+   "title": "'Ad, Thamud and Pharaoh",
+   "reference": "89:6-14",
+   "anchor_phrase": "Iram",
+   "treatment": "reading",
+   "treatment_reason": "Read only; no one is shown."
+  }
+ ],
+ "summary_for_children": "Al-Fajr means The Dawn. It recalls 'Ad, Thamud and Pharaoh who oppressed, and teaches caring for orphans and the poor.",
+ "world_title": "The Dawn and the Pillars of Iram",
+ "environment_concept": "A dawn lookout (89:1). Further on, the weathered ruins of very tall pillars for Iram, who had lofty pillars (89:7), and a valley where doorways are carved into the rock for Thamud (89:9). Both are artistic stand-ins, empty and quiet, not the real places. No person is shown; the punishment of 89:13 and the Day of 89:21-26 are not pictured.",
+ "architecture_and_scenery": "A lookout with seats, tall broken pillars on a platform, a rock valley with carved doorways.",
+ "palette": {
+  "colors": [
+   "#f0c080",
+   "#8c5a3a",
+   "#3f6d8f"
+  ],
+  "lighting": "Dawn",
+  "atmosphere": "Quiet desert"
+ },
+ "areas": [
+  {
+   "name": "Dawn Lookout",
+   "reference": "89:1",
+   "anchor_phrase": "dawn",
+   "description": "A lookout with low seats facing the dawn."
+  },
+  {
+   "name": "Lofty Pillars",
+   "reference": "89:7",
+   "anchor_phrase": "lofty pillars",
+   "description": "Weathered ruins of very tall pillars, an artistic stand-in for Iram."
+  },
+  {
+   "name": "Carved Rocks",
+   "reference": "89:9",
+   "anchor_phrase": "carved out the rocks",
+   "description": "Doorways carved into a rock valley, empty and quiet."
+  }
+ ],
+ "activities": [
+  {
+   "name": "Read the first five",
+   "reference": "89:1-5",
+   "kind": "order",
+   "description": "Put the first five ayahs of Al-Fajr in order.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "Match each place to its ayah",
+   "reference": "89:1-9",
+   "kind": "match",
+   "description": "Match the lookout, the pillars and the carved rocks to the ayah each comes from.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "The reassured soul",
+   "reference": "89:27",
+   "kind": "card",
+   "description": "Talk about what makes a heart calm and content.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  }
+ ],
+ "narration_plan": "No people shown.",
+ "learning_objectives": [
+  "Explain 89:17-20",
+  "Retell the nations"
+ ],
+ "ayah_environment_connections": [
+  {
+   "reference": "89:1",
+   "anchor_phrase": "dawn",
+   "element": "Dawn Lookout"
+  },
+  {
+   "reference": "89:7",
+   "anchor_phrase": "lofty pillars",
+   "element": "Lofty Pillars"
+  },
+  {
+   "reference": "89:9",
+   "anchor_phrase": "carved out the rocks",
+   "element": "Carved Rocks"
+  }
+ ],
+ "required_assets": [
+  "Dawn terrain (shared)",
+  "Lookout",
+  "Tall pillar ruins",
+  "Carved rock valley"
+ ],
+ "status": {
+  "quran_text": "verified (KFGQPC Hafs, checksummed)",
+  "translation": "Saheeh International, attributed",
+  "educational_content": "draft, unreviewed",
+  "world_design": "designed, unreviewed",
+  "playable_environment": "first version built: its own scene (a dawn lookout, tall pillar ruins and a valley of carved doorways) and two playable games",
+  "testing": "checked in headless Chromium with software WebGL at 1280x800; not tested on phones or real GPUs",
+  "built_in": "src/world/scenes/Fajr.tsx, src/world/ActivityGame.tsx",
+  "tested_by": "automated screenshots of the scene and the games"
+ },
+ "quran_references": [
+  "89:1",
+  "89:1-5",
+  "89:1-9",
+  "89:7",
+  "89:9",
+  "89:27"
+ ],
+ "scholarly_review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "notes": []
+ },
+ "depiction_rules": "No prophet, person or representation of Allah is shown. Unseen realities are never pictured. Interactive activities are labelled as adaptations.",
+ "unique_world": {
+  "tier": "playable",
+  "visual_theme": "A palm grove at first light with baskets of dates on a mat, two small bowls, and a basket by the gate",
+  "quran_references": [
+   "89:1-5",
+   "89:15-20",
+   "89:27-30"
+  ],
+  "primary_mechanic": {
+   "kind": "dawn-excavation",
+   "engine": "evenodd",
+   "text": "Share four baskets of dates (12, 9, 7, 10) between two orphan sisters by pairing them one for each; then say even (none left) or odd (one left, which goes to the poor family); declaring before pairing is done is refused, and a wrong answer is noted (89:3 the even and the odd; 89:17-18 honour the orphan, feed the poor)."
+  },
+  "secondary_activities": [
+   "by the dawn (89:1-5, read)",
+   "O soul at peace (89:27-30, read)"
+  ],
+  "narrative_structure": "A reading on the path, sharing the dates, then a reading among the palms",
+  "world_assets": [
+   "date baskets on a mat",
+   "two bowls",
+   "the poor family’s basket"
+  ],
+  "environment_behaviour": [
+   "the sisters’ bowls fill as baskets are shared",
+   "odd dates gather in the gate basket"
+  ],
+  "learning_objective": "Honour the orphan and urge feeding the poor (89:17-18)",
+  "interaction_tests": {
+   "activate": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "responds": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "feedback": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "goal": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "completion": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "saved": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "devices": "desktop only (2026-11-11, headless Chromium 1000x650 with mouse, software WebGL); no phone or real GPU run for this world"
+  },
+  "scholarly_review": "unreviewed",
+  "built_in": "src/adventure/worlds/w089.ts",
+  "tested_hash": "5448dcc846ca"
+ },
+ "story_library": {
+  "source": "Owner's 'Quran Adventure — Children's Story Library' (2026-11-04), first-draft narration for ages about 7-12",
+  "title": "The Dawn and the Ancient Peoples",
+  "quran_references": [
+   "89:1–30"
+  ],
+  "children_narration": "The surah begins with an oath by dawn and recalls powerful ancient communities, including 'Ad, Thamud, and Pharaoh. It reminds us not to become proud because of wealth or strength and encourages care for orphans and the poor.",
+  "story_chapters": null,
+  "world_idea": {
+   "title": "The Dawn Archaeological Expedition",
+   "description": "Travel through three distinct historical-style regions and discover lessons about power, generosity, and responsibility."
+  },
+  "checks": "Every reference exists in the verified text (checked 2026-11-04). Narration is draft, written by the owner, not reviewed by a scholar.",
+  "rule_conflicts_resolved": "The library speaks of \"historical regions\". Iram, Thamud and Pharaoh's places are labelled as imagined, not reconstructed.",
+  "status": "draft, unreviewed"
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "surah": 84,
+ "name": {
+  "transliterated": "Al-Inshiqāq",
+  "meaning": "The Sundering"
+ },
+ "ayah_count": 25,
+ "content_type": {
+  "primary": "hereafter (symbolic only)",
+  "secondary": []
+ },
+ "themes": [
+  "Stages of life",
+  "Accountability"
+ ],
+ "narrative_passages": [],
+ "summary_for_children": "Al-Inshiqaq speaks of the sky splitting in words, and swears by the twilight, the night and the full moon.",
+ "world_title": "Twilight and the Full Moon",
+ "environment_concept": "Evening: a band of twilight glow lingers on the horizon (84:16) as night gathers (84:17), and a large full moon rises (84:18). A row of eight stone discs shows the moon's phases, state after state (84:19). The splitting of the sky and the Day (84:1-15) are not pictured. No person is shown.",
+ "architecture_and_scenery": "A low twilight glow on the horizon, a large rising full moon, a row of carved moon-phase stones, a bench.",
+ "palette": {
+  "colors": [
+   "#e07a3a",
+   "#1c2541",
+   "#f0e6c0"
+  ],
+  "lighting": "Twilight to full moon",
+  "atmosphere": "Still"
+ },
+ "areas": [
+  {
+   "name": "Twilight Glow",
+   "reference": "84:16",
+   "anchor_phrase": "twilight",
+   "description": "A warm band of light lingering on the horizon."
+  },
+  {
+   "name": "Full Moon",
+   "reference": "84:18",
+   "anchor_phrase": "full",
+   "description": "A large full moon rising."
+  },
+  {
+   "name": "State After State",
+   "reference": "84:19",
+   "anchor_phrase": "state after state",
+   "description": "A row of stones carved with the moon's phases, one after another."
+  }
+ ],
+ "activities": [
+  {
+   "name": "Read the oaths",
+   "reference": "84:16-19",
+   "kind": "order",
+   "description": "Put ayahs 16 to 19 of Al-Inshiqaq in order.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "Match each place to its ayah",
+   "reference": "84:16-19",
+   "kind": "match",
+   "description": "Match the glow, the moon and the phase stones to the ayah each comes from.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "Growing step by step",
+   "reference": "84:19",
+   "kind": "card",
+   "description": "Talk about how you change and grow, stage by stage.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  }
+ ],
+ "narration_plan": "The Day is not shown.",
+ "learning_objectives": [
+  "Explain the oaths"
+ ],
+ "ayah_environment_connections": [
+  {
+   "reference": "84:16",
+   "anchor_phrase": "twilight",
+   "element": "Twilight Glow"
+  },
+  {
+   "reference": "84:18",
+   "anchor_phrase": "full",
+   "element": "Full Moon"
+  },
+  {
+   "reference": "84:19",
+   "anchor_phrase": "state after state",
+   "element": "State After State"
+  }
+ ],
+ "required_assets": [
+  "Night terrain (shared)",
+  "Twilight glow",
+  "Full moon",
+  "Moon-phase stones"
+ ],
+ "status": {
+  "quran_text": "verified (KFGQPC Hafs, checksummed)",
+  "translation": "Saheeh International, attributed",
+  "educational_content": "draft, unreviewed",
+  "world_design": "designed, unreviewed",
+  "playable_environment": "first version built: its own scene (a twilight glow, a large full moon and a row of moon-phase stones) and two playable games",
+  "testing": "checked in headless Chromium with software WebGL at 1280x800; not tested on phones or real GPUs",
+  "built_in": "src/world/scenes/Inshiqaq.tsx, src/world/ActivityGame.tsx",
+  "tested_by": "automated screenshots of the scene and the games"
+ },
+ "quran_references": [
+  "84:16",
+  "84:16-19",
+  "84:18",
+  "84:19"
+ ],
+ "scholarly_review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "notes": []
+ },
+ "depiction_rules": "No prophet, person or representation of Allah is shown. Unseen realities are never pictured. Interactive activities are labelled as adaptations.",
+ "unique_world": {
+  "tier": "playable",
+  "visual_theme": "A caravan camp at the start of a long dry road through wide country to a town, with stone well-heads along the way",
+  "quran_references": [
+   "84:6",
+   "84:16-19",
+   "84:25"
+  ],
+  "primary_mechanic": {
+   "kind": "journey-stages",
+   "engine": "stages",
+   "text": "Plan the stops between wells at 0-90 km so no day is over 25 km and the town is reached in the fewest days (five); a too-long stage or a slower plan is refused with the reason. Then make camp at each chosen well in order while the sky goes from twilight glow, to night, to full moon, to the last of the night, to morning (84:16-19)."
+  },
+  "secondary_activities": [
+   "toiling towards your Lord (84:6, read)",
+   "a reward that never ends (84:25, read)"
+  ],
+  "narrative_structure": "A reading at the camp, planning, five stages of travel, then a reading at the town gate",
+  "world_assets": [
+   "camp table with map",
+   "well-heads along the road",
+   "town"
+  ],
+  "environment_behaviour": [
+   "the sky changes stage by stage",
+   "camp fires glow at wells where you camped"
+  ],
+  "learning_objective": "Know the oath that we travel from stage to stage (84:16-19)",
+  "interaction_tests": {
+   "activate": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "responds": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "feedback": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "goal": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "completion": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "saved": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "devices": "desktop only (2026-11-11, headless Chromium 1000x650 with mouse, software WebGL); no phone or real GPU run for this world"
+  },
+  "scholarly_review": "unreviewed",
+  "built_in": "src/adventure/worlds/w084.ts",
+  "tested_hash": "d448a6a4348d"
+ },
+ "story_library": {
+  "source": "Owner's 'Quran Adventure — Children's Story Library' (2026-11-04), first-draft narration for ages about 7-12",
+  "title": "The Journey of Life",
+  "quran_references": [
+   "84:1–25"
+  ],
+  "children_narration": "Surah Al-Inshiqaq describes the coming Day of Judgment and reminds us that human beings are traveling toward their Lord. Every person works through life's difficulties and choices, and our actions have meaning.",
+  "story_chapters": null,
+  "world_idea": {
+   "title": "The Journey Through Time",
+   "description": "A symbolic landscape that changes as the player moves forward, with reflective activities connected to responsibility and perseverance."
+  },
+  "checks": "Every reference exists in the verified text (checked 2026-11-04). Narration is draft, written by the owner, not reviewed by a scholar.",
+  "rule_conflicts_resolved": "The sky splitting (84:1) is not shown.",
+  "status": "draft, unreviewed"
+ }
+}

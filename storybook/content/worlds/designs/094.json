@@ -1,0 +1,163 @@
+{
+ "surah": 94,
+ "name": {
+  "transliterated": "Ash-Sharḥ",
+  "meaning": "The Relief"
+ },
+ "ayah_count": 8,
+ "content_type": {
+  "primary": "moral-and-spiritual",
+  "secondary": []
+ },
+ "themes": [
+  "Ease after hardship",
+  "Turning to Allah"
+ ],
+ "narrative_passages": [],
+ "summary_for_children": "Ash-Sharh means The Expansion. It promises twice that with hardship comes ease.",
+ "world_title": "With Hardship, Ease",
+ "environment_concept": "The path climbs a steep, stony stretch, then opens onto an easy, level meadow path (94:5-6). A heavy pack lies set down beside the way, a picture of a burden removed (94:2). Stones block part of the path and can be cleared. No person is shown.",
+ "architecture_and_scenery": "A stony climb with boulders, a level meadow path, a heavy pack resting on a stone.",
+ "palette": {
+  "colors": [
+   "#c9a46a",
+   "#6f8f4a"
+  ],
+  "lighting": "Morning",
+  "atmosphere": "Calm"
+ },
+ "areas": [
+  {
+   "name": "The Burden Set Down",
+   "reference": "94:2",
+   "anchor_phrase": "burden",
+   "description": "A heavy pack set down beside the path: a picture of a burden removed."
+  },
+  {
+   "name": "Hardship and Ease",
+   "reference": "94:5",
+   "anchor_phrase": "ease",
+   "description": "A steep stony climb that opens onto an easy meadow path."
+  }
+ ],
+ "activities": [
+  {
+   "name": "Read the eight",
+   "reference": "94:1-8",
+   "kind": "order",
+   "description": "Put the eight ayahs of Ash-Sharh in order.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "Match each place to its ayah",
+   "reference": "94:2-5",
+   "kind": "match",
+   "description": "Match the pack and the climb to the ayah each comes from.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "Clear the path",
+   "reference": "94:5",
+   "kind": "find",
+   "description": "Tap the three stones blocking the path to roll them aside.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  }
+ ],
+ "narration_plan": "Narration gentle.",
+ "learning_objectives": [
+  "Explain 94:5-6"
+ ],
+ "ayah_environment_connections": [
+  {
+   "reference": "94:2",
+   "anchor_phrase": "burden",
+   "element": "The Burden Set Down"
+  },
+  {
+   "reference": "94:5",
+   "anchor_phrase": "ease",
+   "element": "Hardship and Ease"
+  }
+ ],
+ "required_assets": [
+  "Meadow terrain (shared)",
+  "Boulders and stony path",
+  "Heavy pack"
+ ],
+ "status": {
+  "quran_text": "verified (KFGQPC Hafs, checksummed)",
+  "translation": "Saheeh International, attributed",
+  "educational_content": "draft, unreviewed",
+  "world_design": "designed, unreviewed",
+  "playable_environment": "first version built: its own scene (a stony climb opening onto an easy path, a burden set down, stones to clear), two playable games and one activity played in the scene",
+  "testing": "checked in headless Chromium with software WebGL at 1280x800; not tested on phones or real GPUs",
+  "built_in": "src/world/scenes/Sharh.tsx, src/world/ActivityGame.tsx",
+  "tested_by": "automated screenshots of the scene and the games"
+ },
+ "quran_references": [
+  "94:1-8",
+  "94:2",
+  "94:2-5",
+  "94:5"
+ ],
+ "scholarly_review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "notes": []
+ },
+ "depiction_rules": "No prophet, person or representation of Allah is shown. Unseen realities are never pictured. Interactive activities are labelled as adaptations.",
+ "unique_world": {
+  "tier": "playable",
+  "visual_theme": "A small stone harbour at evening with boats drawn up and a fishing net come up in a tangle",
+  "quran_references": [
+   "94:1-8"
+  ],
+  "primary_mechanic": {
+   "kind": "narrow-to-wide",
+   "engine": "knots",
+   "text": "Untangle seven knots of a net, each only when no knot lies over it (an order of dependencies); pulling a pinned knot is refused with the knot on top named; the net falls open and is spread to dry (94:5-6, with hardship there is ease)."
+  },
+  "secondary_activities": [
+   "a burden lifted (94:1-4, read; the Prophet is not shown)",
+   "twice over (94:5-6, read)"
+  ],
+  "narrative_structure": "A reading on the path down, the tangled net, then a reading above the harbour",
+  "world_assets": [
+   "harbour quay and boats",
+   "tangled net with knots"
+  ],
+  "environment_behaviour": [
+   "knots disappear from the heap as they are undone",
+   "the net lies spread flat when free"
+  ],
+  "learning_objective": "Know that with hardship there is ease (94:5-6)",
+  "interaction_tests": {
+   "activate": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "responds": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "feedback": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "goal": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "completion": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "saved": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "devices": "desktop only (2026-11-11, headless Chromium 1000x650 with mouse, software WebGL); no phone or real GPU run for this world"
+  },
+  "scholarly_review": "unreviewed",
+  "built_in": "src/adventure/worlds/w094.ts",
+  "tested_hash": "d9409db668ba"
+ },
+ "story_library": {
+  "source": "Owner's 'Quran Adventure — Children's Story Library' (2026-11-04), first-draft narration for ages about 7-12",
+  "title": "With Hardship Comes Ease",
+  "quran_references": [
+   "94:1–8"
+  ],
+  "children_narration": "Everyone faces difficult moments. Surah Ash-Sharh reminds us that with hardship comes ease. It encourages perseverance and turning to Allah. Even when a challenge feels difficult, we can continue with patience and hope.",
+  "story_chapters": null,
+  "world_idea": {
+   "title": "The Mountain Passage",
+   "description": "Navigate an initially narrow mountain path that opens into a wide landscape. The physical journey symbolizes perseverance, not a literal Quranic event."
+  },
+  "checks": "Every reference exists in the verified text (checked 2026-11-04). Narration is draft, written by the owner, not reviewed by a scholar.",
+  "rule_conflicts_resolved": null,
+  "status": "draft, unreviewed"
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "surah": 83,
+ "name": {
+  "transliterated": "Al-Muṭaffifīn",
+  "meaning": "The Defrauding"
+ },
+ "ayah_count": 36,
+ "content_type": {
+  "primary": "moral-and-spiritual",
+  "secondary": []
+ },
+ "themes": [
+  "Honesty in trade",
+  "Accountability"
+ ],
+ "narrative_passages": [],
+ "summary_for_children": "Al-Mutaffifin means Those Who Give Less. It warns traders who cheat on weight and measure.",
+ "world_title": "Market of Fair Measure",
+ "environment_concept": "A morning market stall: a pair of honest scales with brass weights (83:3), and sacks of grain beside an empty wooden measure that can be filled right to the brim (83:2). No person is shown, and the Day, the registers and the next life of 83:4-36 are not pictured.",
+ "architecture_and_scenery": "A canopied market stall, balance scales with weights, grain sacks and a wooden measure.",
+ "palette": {
+  "colors": [
+   "#c9a46a",
+   "#6f8f4a"
+  ],
+  "lighting": "Midday",
+  "atmosphere": "Lively"
+ },
+ "areas": [
+  {
+   "name": "Honest Scales",
+   "reference": "83:3",
+   "anchor_phrase": "weight",
+   "description": "A pair of scales with brass weights, level and true."
+  },
+  {
+   "name": "Full Measure",
+   "reference": "83:2",
+   "anchor_phrase": "measure",
+   "description": "Sacks of grain beside a wooden measure to fill to the brim."
+  }
+ ],
+ "activities": [
+  {
+   "name": "Read the first three",
+   "reference": "83:1-3",
+   "kind": "order",
+   "description": "Put the first three ayahs of Al-Mutaffifin in order.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "Match each place to its ayah",
+   "reference": "83:2-3",
+   "kind": "match",
+   "description": "Match the scales and the measure to the ayah each comes from.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "Fill the measure",
+   "reference": "83:3",
+   "kind": "find",
+   "description": "Tap the grain sack three times to fill the measure right to the brim.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  }
+ ],
+ "narration_plan": "No person shown.",
+ "learning_objectives": [
+  "Explain fair measure"
+ ],
+ "ayah_environment_connections": [
+  {
+   "reference": "83:3",
+   "anchor_phrase": "weight",
+   "element": "Honest Scales"
+  },
+  {
+   "reference": "83:2",
+   "anchor_phrase": "measure",
+   "element": "Full Measure"
+  }
+ ],
+ "required_assets": [
+  "Morning terrain (shared)",
+  "Market stall",
+  "Balance scales",
+  "Grain sacks and measure"
+ ],
+ "status": {
+  "quran_text": "verified (KFGQPC Hafs, checksummed)",
+  "translation": "Saheeh International, attributed",
+  "educational_content": "draft, unreviewed",
+  "world_design": "designed, unreviewed",
+  "playable_environment": "first version built: its own scene (a market stall with honest scales and a measure to fill), two playable games and one activity played in the scene",
+  "testing": "checked in headless Chromium with software WebGL at 1280x800; not tested on phones or real GPUs",
+  "built_in": "src/world/scenes/Mutaffifin.tsx, src/world/ActivityGame.tsx",
+  "tested_by": "automated screenshots of the scene and the games"
+ },
+ "quran_references": [
+  "83:1-3",
+  "83:2",
+  "83:2-3",
+  "83:3"
+ ],
+ "scholarly_review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "notes": []
+ },
+ "depiction_rules": "No prophet, person or representation of Allah is shown. Unseen realities are never pictured. Interactive activities are labelled as adaptations.",
+ "unique_world": {
+  "tier": "playable",
+  "visual_theme": "A busy covered market arcade with grain, oil, date and lentil stalls, each with a buying measure and a selling measure",
+  "quran_references": [
+   "83:1-6",
+   "83:29-33"
+  ],
+  "primary_mechanic": {
+   "kind": "fill-full-measure",
+   "engine": "inspect",
+   "text": "At five stalls pour the true copper measure into the buying and the selling measure (each fills exactly, overflows or leaves room), then judge the stall honest or \"takes in full, gives short\" (83:2-3); judging before testing both is refused, and a wrong verdict is noted."
+  },
+  "secondary_activities": [
+   "a great Day (83:4-6, read)",
+   "they used to laugh (83:29-33, read)"
+  ],
+  "narrative_structure": "A reading at the gate, testing the stalls, then a reading at the end of the arcade",
+  "world_assets": [
+   "arcade of columns",
+   "five stalls with two measures each"
+  ],
+  "environment_behaviour": [
+   "each stall’s two measures are drawn to their real size",
+   "a green or red mark shows each verdict"
+  ],
+  "learning_objective": "Know the warning to those who take in full and give short (83:1-3)",
+  "interaction_tests": {
+   "activate": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "responds": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "feedback": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "goal": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "completion": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "saved": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "devices": "desktop only (2026-11-11, headless Chromium 1000x650 with mouse, software WebGL); no phone or real GPU run for this world"
+  },
+  "scholarly_review": "unreviewed",
+  "built_in": "src/adventure/worlds/w083.ts",
+  "tested_hash": "4c677c9f2c68"
+ },
+ "story_library": {
+  "source": "Owner's 'Quran Adventure — Children's Story Library' (2026-11-04), first-draft narration for ages about 7-12",
+  "title": "The Honest Marketplace",
+  "quran_references": [
+   "83:1–6"
+  ],
+  "children_narration": "Imagine buying a basket of fruit and discovering that the seller gave you less than you paid for. How would you feel? Surah Al-Mutaffifin warns people who cheat when measuring and weighing goods. It teaches us to treat others fairly.",
+  "story_chapters": null,
+  "world_idea": {
+   "title": "The Marketplace of Honesty",
+   "description": "Use working balance scales, fill containers accurately, and solve realistic trade challenges."
+  },
+  "checks": "Every reference exists in the verified text (checked 2026-11-04). Narration is draft, written by the owner, not reviewed by a scholar.",
+  "rule_conflicts_resolved": null,
+  "status": "draft, unreviewed"
+ }
+}

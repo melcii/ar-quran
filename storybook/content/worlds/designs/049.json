@@ -1,0 +1,224 @@
+{
+ "surah": 49,
+ "name": {
+  "transliterated": "Al-Ḥujurāt",
+  "meaning": "The Rooms"
+ },
+ "ayah_count": 18,
+ "content_type": {
+  "primary": "moral-and-spiritual",
+  "secondary": []
+ },
+ "themes": [
+  "Manners with the Prophet (peace be upon him)",
+  "Checking news",
+  "Making peace",
+  "Respecting others",
+  "Equality of people"
+ ],
+ "narrative_passages": [],
+ "summary_for_children": "Al-Hujurat means The Rooms. It teaches good manners: check news before believing it, make peace between people, don't make fun of others or call them bad names, don't spy or speak badly behind their backs, and know that the best person is the most God-conscious.",
+ "world_title": "The Village of Good Manners",
+ "environment_concept": "A friendly village where each street teaches a manner from the surah: checking news, making peace, no mocking, no nicknames, no spying, no backbiting, and a market square where peoples and tribes meet to know one another.",
+ "architecture_and_scenery": "Courtyard homes with low walls, a peace bridge between two quarters, a market square with stalls from many lands.",
+ "palette": {
+  "colors": [
+   "#e9c98f",
+   "#7a9a5a",
+   "#3f6d8f",
+   "#f6efe0",
+   "#c47a3a"
+  ],
+  "lighting": "Warm late afternoon",
+  "atmosphere": "Lively but gentle village sounds"
+ },
+ "areas": [
+  {
+   "name": "Messenger's Gate",
+   "reference": "49:6",
+   "anchor_phrase": "investigate",
+   "description": "A gate where news must be checked before entering."
+  },
+  {
+   "name": "Peace Bridge",
+   "reference": "49:10",
+   "anchor_phrase": "make settlement",
+   "description": "A bridge rebuilt between two quarters."
+  },
+  {
+   "name": "Mockery-free Street",
+   "reference": "49:11",
+   "anchor_phrase": "ridicule",
+   "description": "A street where mocking is replaced with respect."
+  },
+  {
+   "name": "Hidden-whispers Lane",
+   "reference": "49:12",
+   "anchor_phrase": "backbite",
+   "description": "A lane where whispers fade."
+  },
+  {
+   "name": "Market of Nations",
+   "reference": "49:13",
+   "anchor_phrase": "peoples and tribes",
+   "description": "A market where people from everywhere meet."
+  }
+ ],
+ "activities": [
+  {
+   "name": "Mend the bridge",
+   "reference": "49:9-10",
+   "kind": "find",
+   "description": "The footbridge between the two quarters has planks missing. Tap each gap to mend it, then read 49:10.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "Match each place to its ayah",
+   "reference": "49:6-13",
+   "kind": "match",
+   "description": "Match each place in the village to the manner and ayah it comes from.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "Check the news",
+   "reference": "49:6",
+   "kind": "card",
+   "description": "Talk about checking a message before passing it on.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "Know one another",
+   "reference": "49:13",
+   "kind": "card",
+   "description": "Learn a greeting from another language and talk about 49:13.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  }
+ ],
+ "narration_plan": "Narration guides through each street, citing the ayah for each manner.",
+ "learning_objectives": [
+  "Explain checking news",
+  "Explain making peace",
+  "Explain 49:13"
+ ],
+ "ayah_environment_connections": [
+  {
+   "reference": "49:6",
+   "anchor_phrase": "investigate",
+   "element": "Messenger's Gate"
+  },
+  {
+   "reference": "49:10",
+   "anchor_phrase": "make settlement",
+   "element": "Peace Bridge"
+  },
+  {
+   "reference": "49:11",
+   "anchor_phrase": "ridicule",
+   "element": "Mockery-free Street"
+  },
+  {
+   "reference": "49:12",
+   "anchor_phrase": "backbite",
+   "element": "Hidden-whispers Lane"
+  },
+  {
+   "reference": "49:13",
+   "anchor_phrase": "peoples and tribes",
+   "element": "Market of Nations"
+  }
+ ],
+ "required_assets": [
+  "Garden terrain (shared)",
+  "Village gate",
+  "Footbridge with missing planks",
+  "Courtyard homes",
+  "Market stalls"
+ ],
+ "status": {
+  "quran_text": "verified (KFGQPC Hafs, checksummed)",
+  "translation": "Saheeh International, attributed",
+  "educational_content": "draft, unreviewed",
+  "world_design": "designed, unreviewed",
+  "playable_environment": "first version built: its own village (a gate, a footbridge to mend, courtyard homes, a market of many colours), a mend-the-bridge activity in the scene and a matching game",
+  "testing": "checked in headless Chromium with software WebGL at 1280x800; not tested on phones or real GPUs",
+  "built_in": "src/world/scenes/Hujurat.tsx, src/world/ActivityGame.tsx",
+  "tested_by": "automated screenshots of the scene and mending the bridge"
+ },
+ "quran_references": [
+  "49:6",
+  "49:6-13",
+  "49:9-10",
+  "49:10",
+  "49:11",
+  "49:12",
+  "49:13"
+ ],
+ "scholarly_review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "notes": []
+ },
+ "depiction_rules": "No prophet, person or representation of Allah is shown. Unseen realities are never pictured. Interactive activities are labelled as adaptations.",
+ "unique_world": {
+  "tier": "playable",
+  "visual_theme": "A busy village with a well, a bridge over a stream, a bakery and a goat pen around a square with a notice board",
+  "quran_references": [
+   "49:6",
+   "49:10-13"
+  ],
+  "primary_mechanic": {
+   "kind": "rumour-check",
+   "engine": "rumour",
+   "text": "A rumour of four claims is going round. Check each one at its source (well, bridge, oven, pen), then mark each true or not true on the notice board; an unchecked claim cannot be passed on and a wrong mark is refused (49:6). The village is fictional."
+  },
+  "secondary_activities": [
+   "investigate first (49:6, read)",
+   "no mocking, no suspicion (49:11-12, choices)",
+   "make peace (49:10, read)",
+   "to know one another (49:13, read)"
+  ],
+  "narrative_structure": "The ayah on news, four claims to check, the notice board, then manners and peace",
+  "world_assets": [
+   "notice board with claim notes",
+   "well",
+   "bridge over a stream",
+   "bakery oven",
+   "goat pen",
+   "question-mark signs at each source"
+  ],
+  "environment_behaviour": [
+   "a question-mark sign stands at each unchecked source",
+   "notes on the board turn green or red as claims are marked"
+  ],
+  "learning_objective": "Check news before passing it on (49:6), and avoid mocking and suspicion (49:11-12)",
+  "interaction_tests": {
+   "activate": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "responds": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "feedback": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "goal": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "completion": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "saved": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "devices": "desktop only (2026-11-11, headless Chromium 1000x650 with mouse, software WebGL); no phone or real GPU run for this world"
+  },
+  "scholarly_review": "unreviewed",
+  "built_in": "src/adventure/worlds/w049.ts",
+  "tested_hash": "2bdabf5104a1"
+ },
+ "story_library": {
+  "source": "Owner's 'Quran Adventure — Children's Story Library' (2026-11-04), first-draft narration for ages about 7-12",
+  "title": "The Village of Kind Words",
+  "quran_references": [
+   "49:6",
+   "49:10–13"
+  ],
+  "children_narration": "What should we do when someone tells us a rumor? Should we believe it immediately? Surah Al-Hujurat teaches us to check information carefully, avoid mocking others, and respect people from different families and communities. Our differences can help us know one another, not look down on one another.",
+  "story_chapters": null,
+  "world_idea": {
+   "title": "The Village of Friendship",
+   "description": "Children investigate a fictional misunderstanding, compare information, and help neighbors resolve it through respectful communication."
+  },
+  "checks": "Every reference exists in the verified text (checked 2026-11-04). Narration is draft, written by the owner, not reviewed by a scholar.",
+  "rule_conflicts_resolved": null,
+  "status": "draft, unreviewed"
+ }
+}

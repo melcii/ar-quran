@@ -1,0 +1,169 @@
+{
+ "surah": 69,
+ "name": {
+  "transliterated": "Al-Ḥāqqah",
+  "meaning": "The Reality"
+ },
+ "ayah_count": 52,
+ "content_type": {
+  "primary": "hereafter (symbolic only)",
+  "secondary": []
+ },
+ "themes": [
+  "The Reality",
+  "Accountability",
+  "Lessons from past peoples"
+ ],
+ "narrative_passages": [
+  {
+   "title": "'Ad and the wind",
+   "reference": "69:6-8",
+   "anchor_phrase": "Aad",
+   "treatment": "reading",
+   "treatment_reason": "Not shown. What happened to ‘Ad is told and played in Surah Hud’s world; nothing of the wind is shown here.",
+   "played_in": 11
+  }
+ ],
+ "summary_for_children": "Al-Haqqah means The Reality. It recalls peoples who denied the truth, like 'Ad, and speaks of the Day of Judgement only in its own words.",
+ "world_title": "Hollow Palm Trunks",
+ "environment_concept": "A windswept valley (69:6) with hollow palm trunks lying fallen (69:7).",
+ "architecture_and_scenery": "Fallen palms, wind-swept valley.",
+ "palette": {
+  "colors": [
+   "#c9b090",
+   "#5a5a6a"
+  ],
+  "lighting": "Windy dusk",
+  "atmosphere": "Wind"
+ },
+ "areas": [
+  {
+   "name": "Windy Valley",
+   "reference": "69:6",
+   "anchor_phrase": "violent wind",
+   "description": "Windswept valley."
+  },
+  {
+   "name": "Hollow Trunks",
+   "reference": "69:7",
+   "anchor_phrase": "hollow trunks",
+   "description": "Fallen palm trunks."
+  }
+ ],
+ "activities": [
+  {
+   "name": "Read your book",
+   "reference": "69:19",
+   "description": "Reflect on good deeds (adaptation).",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  },
+  {
+   "name": "Remember and listen",
+   "reference": "69:12",
+   "kind": "find",
+   "description": "Lay five numbered stones in order through the valley.",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  }
+ ],
+ "narration_plan": "The Day is never depicted.",
+ "learning_objectives": [
+  "Retell 'Ad",
+  "Explain accountability"
+ ],
+ "ayah_environment_connections": [
+  {
+   "reference": "69:6",
+   "anchor_phrase": "violent wind",
+   "element": "Windy Valley"
+  },
+  {
+   "reference": "69:7",
+   "anchor_phrase": "hollow trunks",
+   "element": "Hollow Trunks"
+  }
+ ],
+ "required_assets": [
+  "Valley",
+  "Palm trunks"
+ ],
+ "status": {
+  "quran_text": "verified (KFGQPC Hafs, checksummed)",
+  "translation": "Saheeh International, attributed",
+  "educational_content": "draft, unreviewed",
+  "world_design": "designed, unreviewed",
+  "playable_environment": "first version built: a composed world (fallen, mountain, wind) with 1 hands-on activity in the scene",
+  "testing": "not tested yet: written and type-checked, not yet checked on screen",
+  "built_in": "content/worlds/compose.json, src/world/scenes/compose/, src/world/scenes/drag.tsx",
+  "tested_by": "nobody yet"
+ },
+ "quran_references": [
+  "69:6",
+  "69:6-8",
+  "69:7",
+  "69:19"
+ ],
+ "scholarly_review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "notes": []
+ },
+ "depiction_rules": "No prophet, person or representation of Allah is shown. Unseen realities are never pictured. Interactive activities are labelled as adaptations.",
+ "unique_world": {
+  "tier": "playable",
+  "visual_theme": "An old stone workshop on a windy cliff above the sea at dusk, with a bench of tools and four plain plinths",
+  "quran_references": [
+   "69:1-3",
+   "69:11-12",
+   "69:38-43"
+  ],
+  "primary_mechanic": {
+   "kind": "quiet-ledger-journal",
+   "engine": "unseen",
+   "text": "At four plinths something real but invisible waits (a draught, a lodestone, a sun-warmed rock, a scent); choose the tool that reveals it (ribbon, compass, back of the hand, nose); the wrong tool shows nothing (69:38-39). The unseen of the Quran is never “found”."
+  },
+  "secondary_activities": [
+   "the Reality (69:1-3, read)",
+   "an ear that remembers (69:11-12, read)"
+  ],
+  "narrative_structure": "Two readings on the cliff path, then the workshop",
+  "world_assets": [
+   "cliff-top workshop",
+   "plinths",
+   "ribbon, compass"
+  ],
+  "environment_behaviour": [
+   "a ribbon flutters in the draught",
+   "a compass needle swings to the lodestone",
+   "warmth and scent glow when found"
+  ],
+  "learning_objective": "Know that there is what we see and what we do not see (69:38-39)",
+  "interaction_tests": {
+   "activate": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "responds": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "feedback": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "goal": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "completion": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "saved": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "devices": "desktop only (2026-11-11, headless Chromium 1000x650 with mouse, software WebGL); no phone or real GPU run for this world"
+  },
+  "scholarly_review": "unreviewed",
+  "built_in": "src/adventure/worlds/w069.ts",
+  "tested_hash": "8a53c4b0ed35"
+ },
+ "story_library": {
+  "source": "Owner's 'Quran Adventure — Children's Story Library' (2026-11-04), first-draft narration for ages about 7-12",
+  "title": "The Certain Reality",
+  "quran_references": [
+   "69:1–52"
+  ],
+  "children_narration": "Surah Al-Haqqah reminds us that the Day of Judgment is real. It recalls communities that rejected guidance and asks us to think about our actions. Our choices matter, even when no one else seems to notice them.",
+  "story_chapters": null,
+  "world_idea": {
+   "title": "The Great Reflection Hall",
+   "description": "Travel through atmospheric landscapes connected to narrated lessons from past communities. Use an interactive journal to reflect on everyday actions without attempting to depict the unseen judgment."
+  },
+  "checks": "Every reference exists in the verified text (checked 2026-11-04). Narration is draft, written by the owner, not reviewed by a scholar.",
+  "rule_conflicts_resolved": "No judgment scenes; past peoples are readings only.",
+  "status": "draft, unreviewed"
+ }
+}

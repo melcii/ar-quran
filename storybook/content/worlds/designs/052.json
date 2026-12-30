@@ -1,0 +1,179 @@
+{
+ "surah": 52,
+ "name": {
+  "transliterated": "Aṭ-Ṭūr",
+  "meaning": "The Mount"
+ },
+ "ayah_count": 49,
+ "content_type": {
+  "primary": "moral-and-spiritual",
+  "secondary": []
+ },
+ "themes": [
+  "Oaths",
+  "Truth of the message",
+  "Patience of the Prophet (peace be upon him)",
+  "Glorifying Allah"
+ ],
+ "narrative_passages": [],
+ "summary_for_children": "At-Tur means The Mount. It swears by the mount, a written book and the raised heaven, and tells the Prophet (peace be upon him) to be patient and glorify Allah.",
+ "world_title": "The Mount and the Raised Heaven",
+ "environment_concept": "A lone mountain (52:1), an open scroll on a stone (52:3) and a high sky (52:5).",
+ "architecture_and_scenery": "A lone mountain, an open scroll on a stone, a distant house, a high sky and a glowing sea.",
+ "palette": {
+  "colors": [
+   "#7a5a3a",
+   "#e8dcc0",
+   "#2f4b6f",
+   "#c05030"
+  ],
+  "lighting": "High clear light",
+  "atmosphere": "Quiet, wind on the mount"
+ },
+ "areas": [
+  {
+   "name": "The Mount",
+   "reference": "52:1",
+   "anchor_phrase": "mount",
+   "description": "A lone mountain."
+  },
+  {
+   "name": "Parchment Spread Open",
+   "reference": "52:3",
+   "anchor_phrase": "parchment",
+   "description": "An open scroll on a stone; text is the ayah itself."
+  },
+  {
+   "name": "Raised Heaven",
+   "reference": "52:5",
+   "anchor_phrase": "raised high",
+   "description": "A high sky."
+  }
+ ],
+ "activities": [
+  {
+   "name": "Oaths path",
+   "reference": "52:1-6",
+   "description": "Lay six numbered stones in order, one for each of the first six ayahs.",
+   "label": "artistic educational adaptation, not an event in the Quran",
+   "kind": "find"
+  },
+  {
+   "name": "Glorify at night",
+   "reference": "52:48-49",
+   "description": "Glorify at night and as the stars set (adaptation).",
+   "label": "artistic educational adaptation, not an event in the Quran"
+  }
+ ],
+ "narration_plan": "Narration keeps the unseen as words only.",
+ "learning_objectives": [
+  "Name the oaths",
+  "Explain patience",
+  "Explain glorification"
+ ],
+ "ayah_environment_connections": [
+  {
+   "reference": "52:1",
+   "anchor_phrase": "mount",
+   "element": "The Mount"
+  },
+  {
+   "reference": "52:3",
+   "anchor_phrase": "parchment",
+   "element": "Parchment Spread Open"
+  },
+  {
+   "reference": "52:5",
+   "anchor_phrase": "raised high",
+   "element": "Raised Heaven"
+  }
+ ],
+ "required_assets": [
+  "Mountain",
+  "Scroll",
+  "Sky",
+  "Sea"
+ ],
+ "status": {
+  "quran_text": "verified (KFGQPC Hafs, checksummed)",
+  "translation": "Saheeh International, attributed",
+  "educational_content": "draft, unreviewed",
+  "world_design": "designed, unreviewed",
+  "playable_environment": "first version built: a composed world (birds, mountain, scroll) with 1 hands-on activity in the scene",
+  "testing": "not tested yet: written and type-checked, not yet checked on screen",
+  "built_in": "content/worlds/compose.json, src/world/scenes/compose/, src/world/scenes/drag.tsx",
+  "tested_by": "nobody yet"
+ },
+ "quran_references": [
+  "52:1",
+  "52:1-6",
+  "52:3",
+  "52:5",
+  "52:48-49"
+ ],
+ "scholarly_review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "notes": []
+ },
+ "depiction_rules": "No prophet, person or representation of Allah is shown. Unseen realities are never pictured. Interactive activities are labelled as adaptations.",
+ "unique_world": {
+  "tier": "playable",
+  "visual_theme": "A mountain over a green valley with a branching trail, painted white-over-red blazes, cairns at lookouts and crossed posts at dead ends",
+  "quran_references": [
+   "52:1-6",
+   "52:21",
+   "52:35-36",
+   "52:48-49"
+  ],
+  "primary_mechanic": {
+   "kind": "mountain-lookouts",
+   "engine": "blazes",
+   "text": "Climb the mountain from lookout to lookout by following white-over-red blazes; branches without blazes end with no way through and say so. Each lookout opens a reading: the oaths (52:1-6), the questions (52:35-36), and glorifying as the stars fade (52:48-49)."
+  },
+  "secondary_activities": [
+   "families joined (52:21, read on the summit)"
+  ],
+  "narrative_structure": "Three lookouts up the mountain, then a reading on the summit",
+  "world_assets": [
+   "mountain trail with branches",
+   "painted blaze rocks",
+   "stone cairns at lookouts",
+   "crossed posts at dead ends"
+  ],
+  "environment_behaviour": [
+   "the next lookout glows",
+   "a reached cairn lights a small lamp"
+  ],
+  "learning_objective": "Think about the questions of 52:35-36 and glorify Allah as the stars fade (52:49)",
+  "interaction_tests": {
+   "activate": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "responds": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "feedback": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "goal": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "completion": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "saved": "pass (2026-11-11, headless Chromium, software WebGL: play-world.js finished every activity with real input and kept it after reload; the batch check refused wrong moves with feedback)",
+   "devices": "desktop only (2026-11-11, headless Chromium 1000x650 with mouse, software WebGL); no phone or real GPU run for this world"
+  },
+  "scholarly_review": "unreviewed",
+  "built_in": "src/adventure/worlds/w052.ts",
+  "tested_hash": "a42940db2c5e"
+ },
+ "story_library": {
+  "source": "Owner's 'Quran Adventure — Children's Story Library' (2026-11-04), first-draft narration for ages about 7-12",
+  "title": "The Mountain",
+  "quran_references": [
+   "52:1–28",
+   "52:35–36"
+  ],
+  "children_narration": "A mountain can remind us of the greatness of the natural world. Surah At-Tur asks people to think seriously about creation, truth, and the life to come. It encourages reflection on where we came from and why our choices matter.",
+  "story_chapters": null,
+  "world_idea": {
+   "title": "The Mountain of Reflection",
+   "description": "Climb safe trails, explore different rock formations, and reach observation points where children discover questions and lessons from the surah."
+  },
+  "checks": "Every reference exists in the verified text (checked 2026-11-04). Narration is draft, written by the owner, not reviewed by a scholar.",
+  "rule_conflicts_resolved": null,
+  "status": "draft, unreviewed"
+ }
+}
