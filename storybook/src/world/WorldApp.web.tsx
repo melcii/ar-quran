@@ -367,10 +367,10 @@ function World() {
         {quality.post && place !== 'room' && (
           <EffectComposer multisampling={tier === 'high' ? 4 : 0}>
             <Bloom mipmapBlur intensity={BLOOM.intensity} luminanceThreshold={BLOOM.threshold} luminanceSmoothing={0.2} />
-            <Vignette offset={0.3} darkness={0.45} />
+            <Vignette offset={0.4} darkness={0.18} />
             <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-            {/* Filmic tone mapping greys colours a little; give them back for a warm storybook look. */}
-            <HueSaturation saturation={0.16} />
+            {/* A touch of colour back after filmic tone mapping, kept small so nothing turns yellow. */}
+            <HueSaturation saturation={0.05} />
           </EffectComposer>
         )}
       </Canvas>

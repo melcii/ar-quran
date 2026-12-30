@@ -4,6 +4,7 @@
 // waits inside as the rain falls and the water rises. Quran passages are read
 // at lanterns; the slice ends with a reflection on patience and trust.
 // Prophets are never shown. Animal choices and supplies are game ideas.
+import { newSteer, resetSteer, smoothY, steadyCamera, steer, steerDir } from '@/physics/steer';
 import { cue, cueFor } from '@/profile/figure/cue';
 import { N8AO, Bloom, BrightnessContrast, EffectComposer, HueSaturation, ToneMapping, Vignette } from '@react-three/postprocessing';
 import { PerformanceMonitor } from '@react-three/drei';
@@ -117,6 +118,8 @@ type Game = {
 const STEP = 1 / 60;
 /** Share of the way to close this frame when easing at rate k: the same over a second at any frame rate. */
 const damp = (dt: number, k: number) => 1 - Math.exp(-k * dt);
+const STEER = newSteer();
+const CAM_HOLD = { d: Infinity };
 
 function makeAgents(s: Save): Agent[] {
   const out: Agent[] = [];
@@ -269,6 +272,7 @@ function Director({ game, move, api, saveRef, q }: { game: Game; move: MutableRe
     }
   }
 
+  useEffect(() => resetSteer(STEER), []);
   // Expose a few test hooks.
   useEffect(() => {
     (globalThis as any).__arkGame = { game, sendToPad, board, player, weather, scene, cfg: ARK_CFG, pads: PADS };
@@ -324,8 +328,10 @@ function Director({ game, move, api, saveRef, q }: { game: Game; move: MutableRe
         }
       } else {
         const dw = Math.hypot(tx, tz) || 1;
-        dx = tx / dw;
-        dz = tz / dw;
+        // Ease in on the last stretch so the explorer arrives instead of braking hard.
+        const arrive = wp === game.target ? Math.min(1, 0.35 + (d - (game.pending ? 2.2 : 0.4)) / 1.6) : 1;
+        dx = (tx / dw) * arrive;
+        dz = (tz / dw) * arrive;
       }
     }
     game.clock += dt;
@@ -337,13 +343,15 @@ function Director({ game, move, api, saveRef, q }: { game: Game; move: MutableRe
       sp.place(me, o[0], o[1]);
       game.prev = { x: me.x, y: me.y, z: me.z };
       game.acc = 0;
+      resetSteer(STEER);
     }
     sp.sync();
     const mag = Math.hypot(dx, dz);
     const want = mag > 0.05 ? (run ? 7 : 4.2) * Math.min(1, mag) : 0;
-    game.cmd += (want - game.cmd) * damp(dt, 8);
-    if (game.cmd < 0.02) game.cmd = 0;
-    if (mag > 0.05) player.yaw = Math.atan2(dx, dz);
+    // Ease velocity and heading (no one-frame spins); the feet follow the velocity.
+    player.yaw = steer(STEER, dx, dz, mag > 0.05 ? want / Math.min(1, mag) : 0, dt, player.yaw);
+    const sd = steerDir(STEER);
+    game.cmd = sd.sp;
     // Fixed 60 Hz physics steps: the same result at any frame rate.
     game.acc += dt;
     let moved = 0;
@@ -358,7 +366,7 @@ function Director({ game, move, api, saveRef, q }: { game: Game; move: MutableRe
       }
       // Never overshoot a tapped spot (slow frames would make the explorer dance round it).
       const step = !(ix || iy) && game.target ? Math.min(game.cmd * STEP, Math.hypot(game.target.x - me.x, game.target.z - me.z)) : game.cmd * STEP;
-      moved += sp.move(me, Math.sin(player.yaw) * step, Math.cos(player.yaw) * step, STEP);
+      moved += sp.move(me, sd.ux * step, sd.uz * step, STEP);
     }
     // The walk cycle follows the ground really covered: against a wall the explorer stands, not walks on the spot.
     const real = ran > 0 ? moved / ran : player.speed;
@@ -385,7 +393,9 @@ function Director({ game, move, api, saveRef, q }: { game: Game; move: MutableRe
       game.prev = { x: me.x, y: me.y, z: me.z };
     }
     const al = Math.min(1, game.acc / STEP);
-    player.pos.set(game.prev.x + (me.x - game.prev.x) * al, game.prev.y + (me.y - game.prev.y) * al, game.prev.z + (me.z - game.prev.z) * al);
+    const ix0 = game.prev.x + (me.x - game.prev.x) * al;
+    const iz0 = game.prev.z + (me.z - game.prev.z) * al;
+    player.pos.set(ix0, smoothY(STEER, ix0, game.prev.y + (me.y - game.prev.y) * al, iz0, dt), iz0);
     game.at = { x: player.pos.x, z: player.pos.z };
     if (moved > 0) {
       const before = player.phase;
@@ -683,7 +693,10 @@ function Director({ game, move, api, saveRef, q }: { game: Game; move: MutableRe
     cam.pos.lerp(want3, snap ? 1 : damp(dt, (motion.reduced ? 30 : 6)));
     // The eased position may lag into a wall the target already avoids; draw it short of it.
     camera.position.copy(cam.pos);
-    if (!inside) game.space.clampCamera(cam.look, camera.position);
+    if (!inside) {
+      game.space.clampCamera(cam.look, camera.position);
+      steadyCamera(CAM_HOLD, cam.look, camera.position, dt, snap);
+    } else CAM_HOLD.d = Infinity;
     camera.lookAt(cam.look);
 
     /* ---------- sound ---------- */
@@ -1076,6 +1089,7 @@ function Slice() {
     });
   }, []);
   const [reduced, setReduced] = useState(app.motionOff);
+  const [menu, setMenu] = useState<null | 'more' | 'settings'>(null);
   motion.reduced = reduced;
   const [autoTier, setAutoTier] = useState<QualityTier>(guessTier);
   const forced = (typeof location !== 'undefined' ? new URLSearchParams(location.search).get('q') : null) as QualityTier | null;
@@ -1317,7 +1331,7 @@ function Slice() {
       <Canvas
         shadows={q.shadows ? 'soft' : false}
         dpr={Q.dpr}
-        gl={{ antialias: tier !== 'low', powerPreference: 'high-performance' }}
+        gl={{ antialias: tier !== 'low', powerPreference: 'high-performance', toneMapping: THREE.NeutralToneMapping }}
         camera={{ fov: portrait ? 70 : 55, near: 0.1, far: 3000, position: [0, 6, 70] }}
         style={{ position: 'absolute', inset: 0 } as never}
       >
@@ -1358,33 +1372,36 @@ function Slice() {
         <Director game={game} move={move} api={api} saveRef={saveRef} q={q} />
         {Q.post && (
           <EffectComposer multisampling={tier === 'high' ? 4 : 0}>
-            {tier === 'high' ? <N8AO aoRadius={1.6} distanceFalloff={0.6} intensity={2.2} halfRes /> : <></>}
-            <Bloom mipmapBlur intensity={0.7} luminanceThreshold={1.05} luminanceSmoothing={0.25} />
-            <Vignette offset={0.32} darkness={0.42} />
-            <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-            <HueSaturation saturation={0.18} />
-            <BrightnessContrast brightness={0.02} contrast={0.06} />
+            {/* Same gentle grade as the adventure worlds (see Adventure.web.tsx). */}
+            {tier === 'high' ? <N8AO aoRadius={1.1} distanceFalloff={0.5} intensity={1.1} color="#3c3228" halfRes /> : <></>}
+            <Bloom mipmapBlur intensity={0.22} luminanceThreshold={1.15} luminanceSmoothing={0.3} />
+            <Vignette offset={0.4} darkness={0.16} />
+            <ToneMapping mode={ToneMappingMode.NEUTRAL} />
+            <HueSaturation saturation={-0.04} />
+            <BrightnessContrast brightness={0.02} contrast={0.03} />
           </EffectComposer>
         )}
       </Canvas>
 
       {/* Top bar. */}
       <View style={st.topBar} pointerEvents="box-none">
-        <Pressable style={st.pill} onPress={() => (router.canGoBack() ? router.back() : router.replace('/adventure/11' as never))} accessibilityRole="button" accessibilityLabel="Leave the ark">
-          <Text style={st.pillText}>‹ Leave</Text>
-        </Pressable>
-        <Pressable style={[st.pill, { position: 'absolute', left: 0, top: 46 }]} onPress={() => router.push('/journal' as never)} accessibilityRole="button" accessibilityLabel="Open my discovery journal">
-          <Text style={st.pillText}>My journal</Text>
-        </Pressable>
-        <Pressable style={[st.pill, { position: 'absolute', left: 0, top: 92 }]} onPress={() => setVoices(true)} accessibilityRole="button" accessibilityLabel="Voices and sound">
-          <Text style={st.pillText}>Voices and sound</Text>
-        </Pressable>
-        <Pressable style={[st.pill, { position: 'absolute', left: 0, top: 138 }]} onPress={toSafeGround} accessibilityRole="button" accessibilityLabel="Return to safe ground">
-          <Text style={st.pillText}>Return to safe ground</Text>
-        </Pressable>
-        <Pressable style={[st.pill, { position: 'absolute', left: 0, top: 184 }]} onPress={() => setReporting(true)} accessibilityRole="button" accessibilityLabel="Something not working? Tell us" testID="report-open">
-          <Text style={st.pillText}>Something not working?</Text>
-        </Pressable>
+        <View style={{ gap: 6, alignItems: 'flex-start' }}>
+          <Pressable style={st.pill} onPress={() => (router.canGoBack() ? router.back() : router.replace('/adventure/11' as never))} accessibilityRole="button" accessibilityLabel="Leave the ark">
+            <Text style={st.pillText}>‹ Leave</Text>
+          </Pressable>
+          {/* Secondary actions live in one compact menu. */}
+          <Pressable style={[st.pill, menu === 'more' && st.pillOn]} onPress={() => setMenu((m) => (m === 'more' ? null : 'more'))} accessibilityRole="button" accessibilityLabel="More" accessibilityState={{ expanded: menu === 'more' }} testID="menu-more">
+            <Text style={st.pillText}>☰ More</Text>
+          </Pressable>
+          {menu === 'more' && (
+            <View style={st.menu}>
+              <MenuItem label="My journal" a11y="Open my discovery journal" onPress={() => (setMenu(null), router.push('/journal' as never))} />
+              <MenuItem label="Voices and sound" onPress={() => (setMenu(null), setVoices(true))} />
+              <MenuItem label="Return to safe ground" onPress={() => (setMenu(null), toSafeGround())} />
+              <MenuItem label="Something not working?" a11y="Something not working? Tell us" testID="report-open" onPress={() => (setMenu(null), setReporting(true))} />
+            </View>
+          )}
+        </View>
         <View style={st.objective} pointerEvents="none">
           <Text style={st.title}>Nuh&apos;s Ark · Surah Hud</Text>
           <Text style={st.goal}>{objective}</Text>
@@ -1404,29 +1421,36 @@ function Slice() {
           </View>
         </View>
         <View style={{ gap: 6, alignItems: 'flex-end' }}>
-          <Pressable style={st.pill} onPress={() => setReduced((r) => !r)} accessibilityRole="switch" accessibilityState={{ checked: reduced }}>
-            <Text style={st.pillText}>{reduced ? 'Calm motion: on' : 'Calm motion: off'}</Text>
+          <Pressable style={[st.pill, menu === 'settings' && st.pillOn]} onPress={() => setMenu((m) => (m === 'settings' ? null : 'settings'))} accessibilityRole="button" accessibilityLabel="Settings" accessibilityState={{ expanded: menu === 'settings' }} testID="menu-settings">
+            <Text style={st.pillText}>⚙ Settings</Text>
           </Pressable>
-          <Pressable
-            style={st.pill}
-            onPress={() => {
-              nature.start();
-              setQuiet((v) => !v);
-            }}
-            accessibilityRole="switch"
-            accessibilityState={{ checked: !quiet }}
-          >
-            <Text style={st.pillText}>{quiet ? 'Sounds: off' : 'Sounds: on'}</Text>
-          </Pressable>
-          <Pressable
-            style={st.pill}
-            onPress={() => {
-              clearSave();
-              window.location.reload();
-            }}
-          >
-            <Text style={st.pillText}>Start over</Text>
-          </Pressable>
+          {menu === 'settings' && (
+            <View style={st.menu}>
+              <Pressable style={st.menuItem} onPress={() => setReduced((r) => !r)} accessibilityRole="switch" accessibilityState={{ checked: reduced }}>
+                <Text style={st.menuText}>{reduced ? 'Calm motion: on' : 'Calm motion: off'}</Text>
+              </Pressable>
+              <Pressable
+                style={st.menuItem}
+                onPress={() => {
+                  nature.start();
+                  setQuiet((v) => !v);
+                }}
+                accessibilityRole="switch"
+                accessibilityState={{ checked: !quiet }}
+              >
+                <Text style={st.menuText}>{quiet ? 'Sounds: off' : 'Sounds: on'}</Text>
+              </Pressable>
+              <Pressable
+                style={st.menuItem}
+                onPress={() => {
+                  clearSave();
+                  window.location.reload();
+                }}
+              >
+                <Text style={st.menuText}>Start over</Text>
+              </Pressable>
+            </View>
+          )}
         </View>
       </View>
 
@@ -1555,6 +1579,14 @@ function CardView({ card, portrait, onClose, listen }: { card: Card; portrait: b
   );
 }
 
+function MenuItem({ label, a11y, testID, onPress }: { label: string; a11y?: string; testID?: string; onPress: () => void }) {
+  return (
+    <Pressable style={st.menuItem} onPress={onPress} accessibilityRole="button" accessibilityLabel={a11y ?? label} testID={testID}>
+      <Text style={st.menuText}>{label}</Text>
+    </Pressable>
+  );
+}
+
 /** Touch stick: push to walk, push to the edge to hurry. Works with a mouse too. */
 function Joystick({ move }: { move: MutableRefObject<Move> }) {
   const [knob, setKnob] = useState({ x: 0, y: 0 });
@@ -1568,7 +1600,11 @@ function Joystick({ move }: { move: MutableRefObject<Move> }) {
         const d = Math.hypot(g.dx, g.dy);
         const k = d > R ? R / d : 1;
         setKnob({ x: g.dx * k, y: g.dy * k });
-        move.current = { x: (g.dx * k) / R, y: (-g.dy * k) / R, run: d > R * 1.5 };
+        // A small dead zone (no creeping from a resting thumb), then a gentle
+        // curve so small pushes give a slow, controllable walk.
+        const m = Math.min(1, d / R);
+        const e = m < 0.12 ? 0 : Math.pow((m - 0.12) / 0.88, 1.3);
+        move.current = d > 0 ? { x: (g.dx / d) * e, y: (-g.dy / d) * e, run: d > R * 1.5 } : { x: 0, y: 0, run: false };
       },
       onPanResponderRelease: () => {
         setKnob({ x: 0, y: 0 });
@@ -1590,29 +1626,35 @@ function Joystick({ move }: { move: MutableRefObject<Move> }) {
   );
 }
 
-const glass = { backgroundColor: 'rgba(30,22,14,0.55)', borderRadius: 999 };
+// Soft, rounded, light UI (same as the adventure worlds).
+const INK = '#4a3a2a';
+const glass = { backgroundColor: 'rgba(255,250,240,0.9)', borderRadius: 999, borderWidth: 1, borderColor: 'rgba(120,96,64,0.14)', boxShadow: '0 2px 10px rgba(60,44,24,0.12)' } as const;
 const st = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#1a140e', overflow: 'hidden' },
-  note: { fontFamily: fonts.body, fontSize: 16, color: '#efe0c4', textAlign: 'center' },
+  root: { flex: 1, backgroundColor: '#e9efe6', overflow: 'hidden' },
+  note: { fontFamily: fonts.body, fontSize: 16, color: INK, textAlign: 'center' },
   topBar: { position: 'absolute', top: 12, left: 12, right: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 },
-  pill: { ...glass, paddingHorizontal: 14, paddingVertical: 8 },
-  pillText: { fontFamily: fonts.bodyBold, fontSize: 13, color: '#fbeed4' },
+  pill: { ...glass, paddingHorizontal: 14, paddingVertical: 8, minHeight: 36, justifyContent: 'center' } as never,
+  pillOn: { backgroundColor: 'rgba(236,244,228,0.96)', borderColor: 'rgba(110,140,90,0.35)' },
+  pillText: { fontFamily: fonts.bodyBold, fontSize: 13, color: INK },
+  menu: { ...glass, borderRadius: 16, paddingVertical: 4, minWidth: 200, overflow: 'hidden' } as never,
+  menuItem: { paddingHorizontal: 14, paddingVertical: 10, minHeight: 40, justifyContent: 'center' },
+  menuText: { fontFamily: fonts.bodyBold, fontSize: 13, color: INK },
   objective: { flex: 1, alignItems: 'center', gap: 4 },
-  title: { fontFamily: fonts.display, fontSize: 18, color: '#fff6e2', textShadowColor: 'rgba(0,0,0,0.55)', textShadowRadius: 10 },
-  goal: { fontFamily: fonts.body, fontSize: 14, color: '#fbeed4', textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.65)', textShadowRadius: 8 },
+  title: { fontFamily: fonts.display, fontSize: 18, color: INK, backgroundColor: 'rgba(255,250,240,0.82)', borderRadius: 14, paddingHorizontal: 14, paddingVertical: 4, overflow: 'hidden' },
+  goal: { fontFamily: fonts.body, fontSize: 14, color: INK, textAlign: 'center', maxWidth: 520, backgroundColor: 'rgba(255,250,240,0.82)', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 4, overflow: 'hidden' },
   pairs: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 4, maxWidth: 520 },
-  pair: { fontFamily: fonts.body, fontSize: 11, color: 'rgba(255,246,226,0.75)', ...glass, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
-  pairDone: { color: '#fff6e2', backgroundColor: 'rgba(90,120,60,0.7)' },
+  pair: { fontFamily: fonts.body, fontSize: 11, color: 'rgba(74,58,42,0.75)', ...glass, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  pairDone: { color: '#3f5a2e', backgroundColor: 'rgba(214,232,198,0.95)' },
   hintWrap: { position: 'absolute', left: 16, right: 16, bottom: 150, alignItems: 'center' },
-  hint: { fontFamily: fonts.body, fontSize: 15, color: '#fff6e2', ...glass, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 10, maxWidth: 560, textAlign: 'center', overflow: 'hidden' },
-  action: { position: 'absolute', right: 20, bottom: 42, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: 'rgba(255,240,205,0.95)', borderRadius: 999, paddingLeft: 20, paddingRight: 8, paddingVertical: 8 },
+  hint: { fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: INK, ...glass, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 10, maxWidth: 560, textAlign: 'center', overflow: 'hidden' },
+  action: { position: 'absolute', right: 20, bottom: 42, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: 'rgba(255,248,232,0.97)', borderRadius: 999, borderWidth: 1, borderColor: 'rgba(120,96,64,0.18)', boxShadow: '0 4px 16px rgba(60,44,24,0.18)', paddingLeft: 20, paddingRight: 8, paddingVertical: 8 } as never,
   actionText: { fontFamily: fonts.bodyBold, fontSize: 16, color: '#4a3220' },
-  actionKey: { fontFamily: fonts.bodyBold, fontSize: 13, color: '#fff6e2', backgroundColor: '#8a5a34', borderRadius: 999, width: 28, height: 28, textAlign: 'center', lineHeight: 28, overflow: 'hidden' },
+  actionKey: { fontFamily: fonts.bodyBold, fontSize: 13, color: '#fffaf0', backgroundColor: '#8a9a6a', borderRadius: 999, width: 28, height: 28, textAlign: 'center', lineHeight: 28, overflow: 'hidden' },
   stickWrap: { position: 'absolute', left: 22, bottom: 26, alignItems: 'flex-start', gap: 6 },
-  stick: { width: 112, height: 112, borderRadius: 56, backgroundColor: 'rgba(255,246,226,0.16)', borderWidth: 2, borderColor: 'rgba(255,246,226,0.4)', alignItems: 'center', justifyContent: 'center' },
-  knob: { width: 48, height: 48, borderRadius: 24, backgroundColor: 'rgba(255,246,226,0.85)' },
-  stickHint: { fontFamily: fonts.body, fontSize: 11, color: 'rgba(255,246,226,0.85)', textShadowColor: 'rgba(0,0,0,0.6)', textShadowRadius: 6 },
-  card: { position: 'absolute', alignSelf: 'center', backgroundColor: 'rgba(255,250,238,0.97)', borderRadius: 20, padding: 18, gap: 10, boxShadow: '0 10px 40px rgba(0,0,0,0.35)' } as never,
+  stick: { width: 112, height: 112, borderRadius: 56, backgroundColor: 'rgba(255,250,240,0.28)', borderWidth: 2, borderColor: 'rgba(255,250,240,0.7)', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 10px rgba(60,44,24,0.12)' } as never,
+  knob: { width: 48, height: 48, borderRadius: 24, backgroundColor: 'rgba(255,250,240,0.95)', boxShadow: '0 2px 6px rgba(60,44,24,0.2)' } as never,
+  stickHint: { fontFamily: fonts.body, fontSize: 11, color: INK, backgroundColor: 'rgba(255,250,240,0.7)', borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  card: { position: 'absolute', alignSelf: 'center', backgroundColor: 'rgba(255,250,238,0.97)', borderRadius: 20, padding: 18, gap: 10, boxShadow: '0 10px 32px rgba(60,44,24,0.2)' } as never,
   cardBottom: { bottom: 24 },
   cardMid: { top: '10%' },
   cardTitle: { fontFamily: fonts.display, fontSize: 21, color: '#3b3326' },
@@ -1625,5 +1667,5 @@ const st = StyleSheet.create({
   btnGhost: { borderRadius: 999, paddingHorizontal: 16, paddingVertical: 10, borderWidth: 1, borderColor: '#cbb894', alignSelf: 'flex-start' },
   btnGhostText: { fontFamily: fonts.bodyBold, fontSize: 14, color: '#6e5a3a' },
   endRow: { position: 'absolute', bottom: 40, alignSelf: 'center' },
-  footer: { position: 'absolute', bottom: 6, left: 0, right: 0, textAlign: 'center', fontFamily: fonts.body, fontSize: 10, color: 'rgba(255,246,226,0.7)', textShadowColor: 'rgba(0,0,0,0.6)', textShadowRadius: 4 },
+  footer: { position: 'absolute', bottom: 6, left: 0, right: 0, textAlign: 'center', fontFamily: fonts.body, fontSize: 10, color: 'rgba(74,58,42,0.7)' },
 });

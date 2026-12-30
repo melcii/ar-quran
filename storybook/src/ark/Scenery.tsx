@@ -8,6 +8,7 @@ import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferG
 import { ARK, PADS, RIVER_HALF, RIVER_Y, START, WORLD_R, fbm, groundColor, groundY, inHull, noise, obstacles, pathDist, rng, riverZ } from './land';
 import { barkTexture, brushTexture, cloudTexture, leafTexture, stoneTexture } from './paint';
 import { SUN_DIR, motion, player, weather } from './shared';
+import { SHADOW_STRENGTH, gradeLook, pastel } from '@/three/grade';
 
 export type SceneQuality = { grass: number; segments: number; shadows: boolean; shadowMap: number };
 
@@ -15,10 +16,13 @@ const lin = (hex: string) => new THREE.Color(hex);
 
 /* ------------------------------- sky ------------------------------- */
 
+// The valley's golden-hour light, softened into the shared storybook palette.
+const LOOK = gradeLook({ zen: '#6f8fd6', mid: '#b9b2e6', hor: '#ffd2a6', sunColor: '#ffd29a', sunI: 3.2, hemiSky: '#c4cdf5', hemiGround: '#6c7a3e', hemiI: 1.25, fog: '#e9c7ae' });
+
 const SKY = {
-  zen: [lin('#6f8fd6'), lin('#4c535e')],
-  mid: [lin('#b9b2e6'), lin('#6c727a')],
-  hor: [lin('#ffd2a6'), lin('#8a8e92')],
+  zen: [lin(LOOK.zen), lin('#4c535e')],
+  mid: [lin(LOOK.mid), lin('#6c727a')],
+  hor: [lin(LOOK.hor), lin('#8a8e92')],
 };
 
 export function Sky() {
@@ -54,7 +58,7 @@ export function Sky() {
             c = mix(c, zen, smoothstep(0.18, 0.8, h));
             float s = max(dot(d, sunDir), 0.0);
             float clear = 1.0 - storm * 0.9;
-            c += vec3(1.0, 0.78, 0.5) * (pow(s, 6.0) * 0.45 + pow(s, 40.0) * 0.6) * clear;
+            c += vec3(1.0, 0.9, 0.74) * (pow(s, 6.0) * 0.45 + pow(s, 40.0) * 0.6) * clear;
             c += vec3(6.0, 5.0, 3.6) * smoothstep(0.9990, 0.9995, s) * clear;
             c = mix(c, hor * 0.92, smoothstep(0.0, -0.2, h));
             gl_FragColor = vec4(c, 1.0);
@@ -79,7 +83,7 @@ export function Lighting({ q }: { q: SceneQuality }) {
   const sun = useRef<THREE.DirectionalLight>(null);
   const hemi = useRef<THREE.HemisphereLight>(null);
   const scene = useThree((s) => s.scene);
-  const fogClear = useMemo(() => lin('#e9c7ae'), []);
+  const fogClear = useMemo(() => lin(LOOK.fog), []);
   const fogStorm = useMemo(() => lin('#70757b'), []);
   useLayoutEffect(() => {
     scene.fog = new THREE.FogExp2(fogClear.clone(), 0.006);
@@ -93,21 +97,21 @@ export function Lighting({ q }: { q: SceneQuality }) {
     fog.color.copy(fogClear).lerp(fogStorm, s);
     fog.density = 0.006 + s * 0.012;
     if (sun.current) {
-      sun.current.intensity = 3.2 * (1 - s * 0.82);
+      sun.current.intensity = LOOK.sunI * (1 - s * 0.82);
       // Keep the shadow box around the explorer.
       sun.current.position.copy(player.pos).addScaledVector(SUN_DIR, 60);
       sun.current.target.position.copy(player.pos);
       sun.current.target.updateMatrixWorld();
     }
-    if (hemi.current) hemi.current.intensity = 1.25 - s * 0.45;
+    if (hemi.current) hemi.current.intensity = LOOK.hemiI - s * 0.45;
   });
   return (
     <>
-      <hemisphereLight ref={hemi} args={['#c4cdf5', '#6c7a3e', 1.25]} />
+      <hemisphereLight ref={hemi} args={[LOOK.hemiSky, LOOK.hemiGround, LOOK.hemiI]} />
       <directionalLight
         ref={sun}
-        color="#ffd29a"
-        intensity={3.2}
+        color={LOOK.sunColor}
+        intensity={LOOK.sunI}
         castShadow={q.shadows}
         shadow-mapSize={[q.shadowMap, q.shadowMap]}
         shadow-camera-left={-38}
@@ -119,6 +123,7 @@ export function Lighting({ q }: { q: SceneQuality }) {
         shadow-bias={-0.0004}
         shadow-normalBias={0.04}
         shadow-radius={4}
+        shadow-intensity={SHADOW_STRENGTH}
       />
     </>
   );
@@ -148,7 +153,7 @@ export function Ground({ q, onTap }: { q: SceneQuality; onTap?: (p: THREE.Vector
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i);
       const z = p.getZ(i);
-      groundColor(x, z, p.getY(i), 1 - n.getY(i), c);
+      pastel(groundColor(x, z, p.getY(i), 1 - n.getY(i), c) ?? c);
       let ao = 1;
       for (const s of shade) {
         const d = Math.hypot(x - s.x, z - s.z);
@@ -348,7 +353,8 @@ export function tuftGeometry() {
       const bend = lean * t * t;
       for (const s of [-1, 1]) {
         pos.push(ox + Math.cos(a) * ww * s + bend * Math.cos(a + 1.57), y, oz + Math.sin(a) * ww * s + bend * Math.sin(a + 1.57));
-        const v = 0.42 + t * 0.62;
+        // Root to tip: a gentle gradient (the roots were near-black before).
+        const v = 0.62 + t * 0.45;
         col.push(v, v, v * 0.95);
       }
       if (i < segs) {
@@ -400,9 +406,9 @@ export function Grass({ q }: { q: SceneQuality }) {
       groundColor(x, z, y, 0, c);
       c.offsetHSL(0.01 + (r() - 0.5) * 0.03, 0.06, 0.04 + (tall > 1 ? 0.06 : 0));
       if (tall > 1) c.lerp(new THREE.Color('#c9c060'), 0.35);
-      cols.push(c.clone());
+      cols.push(pastel(c.clone()));
     }
-    const mat = windy(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), 0.9, true);
+    const mat = windy(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), 0.9, true, true);
     return { geo: tuftGeometry(), mat, count: mats.length, mats, cols };
   }, [q.grass]);
   useLayoutEffect(() => {

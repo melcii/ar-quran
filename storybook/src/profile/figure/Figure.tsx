@@ -480,6 +480,23 @@ function HeadWear({ P, look }: { P: Parts; look: Look }) {
   return null;
 }
 
+let blot: THREE.Texture | null = null;
+/** A radial falloff (dark centre to clear edge) for soft contact shadows. */
+export function blotTexture() {
+  if (blot) return blot;
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d')!;
+  const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, 'rgba(255,255,255,1)');
+  r.addColorStop(0.45, 'rgba(255,255,255,0.6)');
+  r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r;
+  g.fillRect(0, 0, 64, 64);
+  blot = new THREE.CanvasTexture(c);
+  return blot;
+}
+
 /**
  * The explorer figure. `follow` walks with the player in a world (reading
  * gestures from the shared cue); otherwise it stands at the origin and plays
@@ -493,7 +510,7 @@ export function Figure({ look, follow, anim, lantern: withLantern = true, onRead
   const root = useRef<THREE.Group>(null);
   const light = useRef<THREE.PointLight>(null);
   const A = useMemo(() => new Animator(), []);
-  const st = useRef({ last: new V(), vel: new V(), yaw: 0, lastAnim: '' as string, lastCue: 0, init: false });
+  const st = useRef({ last: new V(), vel: new V(), spd: 0, yaw: 0, lastAnim: '' as string, lastCue: 0, init: false });
   useEffect(() => {
     onReady?.({ play: (g) => A.play(g) });
   }, [A, onReady]);
@@ -531,14 +548,18 @@ export function Figure({ look, follow, anim, lantern: withLantern = true, onRead
       }
       let d = player.yaw - g.rotation.y;
       d = Math.atan2(Math.sin(d), Math.cos(d));
-      const turn = d * Math.min(1, dt * 12);
+      const turn = d * (1 - Math.exp(-dt * 12));
       g.rotation.y += turn;
       yawRate = dt > 0 ? turn / dt : 0;
       // The walk cycle follows how far the drawn figure really moved this frame,
       // so the feet keep pace while speeding up, slowing down or sliding along a wall.
       const step = Math.hypot(player.pos.x - s.last.x, player.pos.z - s.last.z);
       // (Riding a boat moves the figure too, but the game says it is not walking then.)
-      speed = player.speed > 0.05 && s.init && dt > 0 && step < 1 ? step / dt : player.speed;
+      const raw = player.speed > 0.05 && s.init && dt > 0 && step < 1 ? step / dt : player.speed;
+      // Eased a little: uneven frame times made the per-frame step (and so the
+      // walk cycle's pace) flicker; a stop still settles within ~0.1 s.
+      s.spd += (raw - s.spd) * Math.min(1, dt * 18);
+      speed = raw < 0.05 && s.spd < 0.2 ? 0 : s.spd;
       runK = Math.max(0, Math.min(1, (player.speed - 4.2) / 2.5));
       base = speed > 0.15 ? 'move' : cue.sitting ? 'sit' : 'idle';
       holding = cue.holding;
@@ -588,9 +609,10 @@ export function Figure({ look, follow, anim, lantern: withLantern = true, onRead
   const pack = look.pack;
   return (
     <group ref={root} scale={B.s}>
-      <mesh rotation-x={-Math.PI / 2} position-y={0.02} renderOrder={1}>
-        <circleGeometry args={[0.42, 28]} />
-        <meshBasicMaterial color="#1a1208" transparent opacity={0.26} depthWrite={false} />
+      {/* Soft contact shadow: a feathered warm blot under the feet, no hard edge. */}
+      <mesh rotation-x={-Math.PI / 2} position-y={0.025} renderOrder={1}>
+        <planeGeometry args={[1.1, 1.1]} />
+        <meshBasicMaterial map={blotTexture()} color="#3a2c1c" transparent opacity={0.42} depthWrite={false} />
       </mesh>
       <group ref={(o) => void (j.hips = o)} position-y={hips0}>
         <mesh geometry={P.pelvis} material={P.M.bottom} castShadow />
